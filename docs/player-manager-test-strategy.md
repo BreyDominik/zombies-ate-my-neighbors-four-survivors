@@ -1,7 +1,7 @@
 # Zombies Ate My Neighbors: Four Survivors — estrategia de pruebas del Player Manager
 
 **Versión:** 0.1  
-**Estado:** Diseño de pruebas listo para implementación; no ejecutado.  
+**Estado:** Estrategia parcialmente materializada. El Player Manager core v0.1 cuenta con 21 casos unitarios aprobados por CI; una suite de mutación de siete fallos deliberados está preparada en el PR #7, con validación automatizada pendiente.  
 **Relacionado con:** [Diseño Player Manager v0.1](player-manager-design.md), [Plan de implementación v0.1](player-manager-implementation-plan.md), [Línea base Fase 0](player-manager-phase0-baseline.md).
 
 ## 1. Propósito
@@ -10,7 +10,7 @@ Definir cómo demostrar, mediante pruebas repetibles, que el Player Manager pued
 
 La primera suite debe validar el módulo aislado. No debe requerir ROM, SDL, ventanas, mandos físicos, WRAM ni hilos del motor.
 
-Este documento no afirma que el Player Manager esté implementado ni que las pruebas hayan sido ejecutadas.
+La implementación aislada del Player Manager core v0.1 está propuesta en el PR #7. Sus 21 casos unitarios pasaron en GitHub Actions (ejecución 48989014950). Esto no valida integración con el motor ni gameplay de cuatro jugadores. La suite de mutación se añadió posteriormente y su resultado debe verificarse por separado.
 
 ## 2. Principios
 
@@ -133,6 +133,20 @@ Una prueba que pasa no demuestra que detecte el error que pretende evitar. Se de
 | MUT-12 | Baja de P3 borra el inventario de P4 | Invariantes de inventario |
 
 Las mutaciones 10–12 pertenecen a fases posteriores, cuando esos subsistemas existan.
+
+### 6.1. Estado de ejecución de las mutaciones
+
+El primer núcleo independiente dispone de siete mutaciones ejecutables para defectos que ya pertenecen a su alcance:
+
+- MUT-01: reducir la capacidad a dos.
+- MUT-02: rechazar P4 por un límite incorrecto.
+- MUT-03: aceptar registros duplicados.
+- MUT-04: borrar todos los registros al dar de baja a uno.
+- MUT-06: invertir el orden de enumeración.
+- MUT-07: aceptar una activación inválida.
+- MUT-13: contar jugadores READY como activos.
+
+El ejecutor compila cada variante en un directorio temporal. Un error de compilación no cuenta como mutación detectada: solo se considera eliminada si la compilación tiene éxito y la suite unitaria falla por una aserción. Las mutaciones de entrada, puntuación, vidas e inventario siguen pendientes hasta que existan esos subsistemas.
 
 ## 7. Pruebas basadas en secuencias y escenarios
 
