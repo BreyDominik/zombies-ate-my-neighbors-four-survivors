@@ -148,3 +148,42 @@ size_t player_manager_active_count(const PlayerManager *manager) {
   }
   return count;
 }
+
+size_t player_manager_copy_registered_ids(const PlayerManager *manager,
+                                          PlayerId *out_ids, size_t capacity) {
+  size_t i;
+  size_t written = 0;
+
+  if (manager == NULL || out_ids == NULL) {
+    return 0;
+  }
+
+  for (i = 0; i < PLAYER_MANAGER_CAPACITY && written < capacity; ++i) {
+    if (manager->slots[i].registered) {
+      out_ids[written] = manager->slots[i].id;
+      ++written;
+    }
+  }
+
+  return written;
+}
+
+size_t player_manager_copy_active_ids(const PlayerManager *manager,
+                                      PlayerId *out_ids, size_t capacity) {
+  size_t i;
+  size_t written = 0;
+
+  if (manager == NULL || out_ids == NULL) {
+    return 0;
+  }
+
+  for (i = 0; i < PLAYER_MANAGER_CAPACITY && written < capacity; ++i) {
+    if (manager->slots[i].registered &&
+        manager->slots[i].state == PLAYER_LIFECYCLE_ACTIVE) {
+      out_ids[written] = manager->slots[i].id;
+      ++written;
+    }
+  }
+
+  return written;
+}
