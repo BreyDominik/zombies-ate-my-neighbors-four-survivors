@@ -1,9 +1,9 @@
 # Zombies Ate My Neighbors: Four Survivors — Player Manager core v0.1
 
-**Estado:** Implementación aislada propuesta en una rama de trabajo; no integrada con el port.  
+**Estado:** Implementación aislada en el [PR #7](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/pull/7); CI satisfactoria; no integrada con el port.  
 **Lenguaje:** C11.  
 **Dependencias:** Ninguna.  
-**Pruebas:** Ejecutable CMake independiente y CTest.
+**Pruebas:** 14 casos unitarios en un ejecutable CMake independiente; CTest y GitHub Actions pasaron en Ubuntu 24.04. [Ejecución CI](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988590657).
 
 ## Alcance de esta entrega
 
