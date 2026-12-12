@@ -1,4 +1,4 @@
-# Auditoría de viabilidad técnica — Four Survivors
+# Auditoría de viabilidad técnica — Zombies Ate My Neighbors: Four Survivors
 
 **Versión:** 0.1  
 **Estado:** Revisión documental ampliada; validación dinámica pendiente.  
@@ -102,7 +102,7 @@ El mapa `docs/wram-map.md` del port es parcial y procede de trazas acotadas. No 
 
 El port ya implementa una cámara compartida para dos participantes. La ampliación requiere definir cómo se forman los grupos de cámara cuando hay tres o cuatro jugadores, cuándo se divide la vista y cómo se vuelve a unir.
 
-El requisito funcional confirmado para Four Survivors es cámara compartida cuando los jugadores están agrupados y dividida cuando se separan, con retorno a la vista compartida al reunirse. La histéresis sigue siendo necesaria para evitar alternancias rápidas.
+El requisito funcional confirmado para Zombies Ate My Neighbors: Four Survivors es cámara compartida cuando los jugadores están agrupados y dividida cuando se separan, con retorno a la vista compartida al reunirse. La histéresis sigue siendo necesaria para evitar alternancias rápidas.
 
 La distribución en cuatro cuadrantes es una hipótesis de diseño, no una capacidad ya demostrada del renderizador. Debe probarse con el sistema de composición, límites de renderizado, escalado y HUD.
 
@@ -164,4 +164,4 @@ No iniciar cambios de gameplay hasta que se cumpla lo siguiente:
 
 Esta revisión es documental. No se ha compilado el port, ejecutado el juego, conectado mandos ni medido el scheduler en tiempo de ejecución. Las conclusiones sobre capacidad real de cuatro actores permanecen pendientes de validación dinámica.
 
-El repositorio original de moshferatu no se ha modificado. Este documento registra análisis para Four Survivors y no constituye una afirmación de compatibilidad oficial con Co-op Anything.
+El repositorio original de moshferatu no se ha modificado. Este documento registra análisis para Zombies Ate My Neighbors: Four Survivors y no constituye una afirmación de compatibilidad oficial con Co-op Anything.
