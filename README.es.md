@@ -8,7 +8,7 @@
 [![Objetivo](https://img.shields.io/badge/objetivo-PC-2563eb)](#alcance-del-proyecto)
 [![Jugadores](https://img.shields.io/badge/jugadores_locales-4_previstos-7c3aed)](#objetivos-de-dise%C3%B1o)
 
-[English](README.md) · [Español](README.es.md) · [Créditos](CREDITS.md)
+[English](README.md) · [Español](README.es.md) · [Créditos](CREDITS.es.md)
 
 </div>
 
