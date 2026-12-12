@@ -80,7 +80,7 @@ No ejecutar pruebas que requieren ROM o películas sin los recursos correspondie
 
 ## 5. Estado real de la línea base
 
-Se ejecutó una validación headless automatizada en GitHub Actions sobre el commit upstream `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb`, con Ubuntu 24.04, GCC 13.3.0, CMake y Ninja. La configuración CMake terminó correctamente y se compilaron los objetivos seleccionados. La ejecución [48988293991](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988293991) finalizó correctamente.
+Se ejecutó una validación headless automatizada en GitHub Actions sobre el commit upstream `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb`, con Ubuntu 24.04, GCC 13.3.0, CMake y Ninja. La configuración CMake terminó correctamente y se compilaron los objetivos seleccionados. La ejecución más reciente [48988448274](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988448274) finalizó correctamente.
 
 Resultados:
 
@@ -107,8 +107,8 @@ Completar esta tabla en el primer entorno de compilación:
 | Sistema operativo y versión | Ubuntu 24.04 (GitHub-hosted runner) |
 | Arquitectura | x86_64 (runner `ubuntu-24.04`) |
 | Compilador y versión | GCC 13.3.0 |
-| CMake y versión | Configuración correcta; versión del runner no consignada en el resumen de ejecución |
-| Generador | Ninja |
+| CMake y versión | CMake 3.31.6 |
+| Generador | Ninja 1.13.2 |
 | Configuración CMake | `Debug`, `ZAMN_BUILD_SDL=OFF` |
 | Resultado de compilación | PASS para los seis objetivos seleccionados; compilación de todos los objetivos bloqueada por `src/sound/driver.c` |
 | Pruebas ejecutadas | `zamn_test_video`, `zamn_test_registers`, `zamn_test_scale`, `zamn_test_smooth`, `zamn_test_twinstick`, `zamn_test_cheats` |
