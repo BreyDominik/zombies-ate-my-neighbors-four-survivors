@@ -95,6 +95,12 @@ Zombies Ate My Neighbors: Four Survivors se apoya en el trabajo de los desarroll
 
 Consulta **[CREDITS.md](CREDITS.md)** para conocer las atribuciones del proyecto, los reconocimientos heredados y las referencias de terceros.
 
+## Licencia y código del proyecto de origen
+
+El repositorio del port de PC utilizado como base no publica actualmente un archivo de licencia general y GitHub no informa una licencia para el repositorio completo. El componente LakeSnes incluido en ese repositorio tiene una licencia MIT independiente; dicha licencia no cubre el port en su totalidad.
+
+No debe inferirse que la disponibilidad pública del port autoriza a reutilizar, modificar o redistribuir su código. Antes de incorporar código de origen o distribuir una versión derivada, el proyecto debe aclarar los derechos aplicables y obtener las autorizaciones necesarias. Este repositorio contiene actualmente solo documentación y planificación; no incluye código del juego copiado del port.
+
 ## Aviso legal
 
 _Zombies Ate My Neighbors_ y todos los nombres, personajes, ilustraciones, música, datos del juego y marcas relacionados pertenecen a sus respectivos titulares de derechos. Zombies Ate My Neighbors: Four Survivors es un proyecto independiente, no oficial y desarrollado por aficionados. No está afiliado, respaldado ni patrocinado por LucasArts, Konami ni por los responsables del port de PC utilizado como base.
