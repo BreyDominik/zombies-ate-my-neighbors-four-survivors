@@ -1,0 +1,53 @@
+name: Upstream baseline
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/upstream-baseline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: Build and run ROM-free baseline tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Install Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ninja-build
+
+      - name: Fetch the audited upstream revision
+        run: |
+          git clone --filter=blob:none https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port.git upstream
+          git -C upstream checkout --detach d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb
+
+      - name: Configure headless build
+        run: |
+          cmake -S upstream -B upstream/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DZAMN_BUILD_SDL=OFF
+
+      - name: Build upstream targets
+        run: cmake --build upstream/build --parallel 2
+
+      - name: Run tests that do not require a ROM or movie
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in \
+            zamn_test_video \
+            zamn_test_registers \
+            zamn_test_scale \
+            zamn_test_smooth \
+            zamn_test_twinstick \
+            zamn_test_cheats
+          do
+            echo "::group::$test"
+            "./upstream/build/$test"
+            echo "::endgroup::"
+          done
