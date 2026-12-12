@@ -221,6 +221,64 @@ static bool test_repeated_registration_cycles(void) {
   return true;
 }
 
+
+static bool test_registered_ids_are_enumerated_in_stable_order(void) {
+  PlayerManager manager;
+  PlayerId ids[PLAYER_MANAGER_CAPACITY];
+  size_t written;
+
+  player_manager_init(&manager);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P4) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P1) == PLAYER_MANAGER_OK);
+
+  written = player_manager_copy_registered_ids(&manager, ids,
+                                               PLAYER_MANAGER_CAPACITY);
+  CHECK(written == 3u);
+  CHECK(ids[0] == PLAYER_ID_P1);
+  CHECK(ids[1] == PLAYER_ID_P2);
+  CHECK(ids[2] == PLAYER_ID_P4);
+  return true;
+}
+
+static bool test_active_ids_are_enumerated_in_stable_order(void) {
+  PlayerManager manager;
+  PlayerId ids[PLAYER_MANAGER_CAPACITY];
+  size_t written;
+
+  player_manager_init(&manager);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P4) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P1) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_activate(&manager, PLAYER_ID_P4) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_activate(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+
+  written = player_manager_copy_active_ids(&manager, ids,
+                                           PLAYER_MANAGER_CAPACITY);
+  CHECK(written == 2u);
+  CHECK(ids[0] == PLAYER_ID_P2);
+  CHECK(ids[1] == PLAYER_ID_P4);
+  return true;
+}
+
+static bool test_id_enumeration_respects_output_capacity(void) {
+  PlayerManager manager;
+  PlayerId ids[2];
+  size_t written;
+
+  player_manager_init(&manager);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P4) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P3) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P1) == PLAYER_MANAGER_OK);
+
+  written = player_manager_copy_registered_ids(&manager, ids, 2u);
+  CHECK(written == 2u);
+  CHECK(ids[0] == PLAYER_ID_P1);
+  CHECK(ids[1] == PLAYER_ID_P2);
+  return true;
+}
+
 int main(void) {
   static const TestCase tests[] = {
       {"initialization_is_empty", test_initialization_is_empty},
@@ -237,6 +295,9 @@ int main(void) {
       {"managers_are_independent", test_managers_are_independent},
       {"null_arguments_are_safe", test_null_arguments_are_safe},
       {"repeated_registration_cycles", test_repeated_registration_cycles},
+      {"registered_ids_are_enumerated_in_stable_order", test_registered_ids_are_enumerated_in_stable_order},
+      {"active_ids_are_enumerated_in_stable_order", test_active_ids_are_enumerated_in_stable_order},
+      {"id_enumeration_respects_output_capacity", test_id_enumeration_respects_output_capacity},
   };
   const size_t test_count = sizeof(tests) / sizeof(tests[0]);
   size_t passed = 0;
