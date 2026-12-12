@@ -30,6 +30,7 @@ typedef struct {
   bool registered;
 } Player;
 
+/* No internal synchronization: callers must serialize access to each manager. */
 typedef struct {
   Player slots[PLAYER_MANAGER_CAPACITY];
 } PlayerManager;
