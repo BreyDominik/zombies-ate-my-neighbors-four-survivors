@@ -1,0 +1,41 @@
+name: Player Manager Mutation Tests
+
+on:
+  pull_request:
+    paths:
+      - "src/player_manager.c"
+      - "src/player_manager.h"
+      - "tests/player_manager_tests.c"
+      - "tests/player_manager_mutation_tests.py"
+      - ".github/workflows/player-manager-mutation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/player_manager.c"
+      - "src/player_manager.h"
+      - "tests/player_manager_tests.c"
+      - "tests/player_manager_mutation_tests.py"
+      - ".github/workflows/player-manager-mutation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation-tests:
+    name: Detect deliberate Player Manager defects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Report toolchain
+        run: |
+          python3 --version
+          cc --version
+
+      - name: Run mutation suite
+        run: python3 tests/player_manager_mutation_tests.py
