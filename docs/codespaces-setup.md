@@ -56,12 +56,12 @@ Desde la carpeta `upstream-port`, ejecutar:
 cmake -S . -B build -G Ninja \
   -DCMAKE_BUILD_TYPE=Debug \
   -DZAMN_BUILD_SDL=OFF
-cmake --build build --parallel 2
+cmake --build build --target zamn_test_video zamn_test_registers zamn_test_scale zamn_test_smooth zamn_test_twinstick zamn_test_cheats --parallel 2
 ```
 
 La opción `ZAMN_BUILD_SDL=OFF` desactiva el frontend interactivo SDL. El objetivo es comprobar los componentes headless y los ejecutables de prueba que no dependen de SDL.
 
-La compilación puede tardar varios minutos. El parámetro `--parallel 2` limita el trabajo simultáneo inicial para evitar exigir demasiados recursos al Codespace. Si el entorno asignado dispone de más recursos, el paralelismo podrá ajustarse después.
+La compilación puede tardar varios minutos. El parámetro `--parallel 2` limita el trabajo simultáneo inicial. Se recomienda construir los seis objetivos indicados y no todos los objetivos de CMake: la compilación completa del commit auditado se detiene en la biblioteca opcional `zamn_sound_driver`, usada solo por pruebas de sonido, debido a un `NULL` sin incluir `<stddef.h>` en `src/sound/driver.c`. El juego no enlaza esa biblioteca. No se ha modificado el código upstream.
 
 ## 6. Pruebas iniciales sin ROM
 
@@ -132,4 +132,4 @@ Esta propuesta incluye el flujo `.github/workflows/upstream-baseline.yml`. Una v
 
 Este flujo no sustituye las pruebas interactivas ni valida cuatro jugadores. Tampoco ejecuta objetivos que necesitan una ROM o películas. Su función es obtener una primera evidencia reproducible de compilación y regresión sin distribuir datos del juego.
 
-El resultado deberá consultarse en la pestaña **Actions** del repositorio después de integrar el flujo. En este momento no hay ejecuciones registradas, por lo que el estado de la línea base continúa pendiente.
+El primer flujo de validación headless ya finalizó correctamente: [ejecución 48988293991](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988293991). Compiló los seis objetivos seleccionados y ejecutó sus pruebas. `zamn_test_twinstick` y `zamn_test_cheats` pasaron solo sus comprobaciones sintéticas, porque no había ROM. Esta evidencia no valida las pruebas que requieren ROM, películas, SDL o mandos físicos.
