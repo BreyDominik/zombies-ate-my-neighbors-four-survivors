@@ -1,7 +1,7 @@
 # Zombies Ate My Neighbors: Four Survivors — Fase 0: línea base técnica
 
 **Versión:** 0.1  
-**Estado:** Auditoría documental completada; ejecución de compilación y pruebas pendiente de un entorno de desarrollo.  
+**Estado:** Configuración headless y seis pruebas sin ROM verificadas en GitHub Actions; validación con ROM, películas y frontend interactivo pendiente.  
 **Port de referencia:** `moshferatu/zombies-ate-my-neighbors-pc-port`  
 **Commit auditado:** `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb`
 
@@ -50,10 +50,10 @@ Para una primera compilación de referencia en Linux, sin frontend SDL ni descar
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DZAMN_BUILD_SDL=OFF
-cmake --build build --parallel
+cmake --build build --target zamn_test_video zamn_test_registers zamn_test_scale zamn_test_smooth zamn_test_twinstick zamn_test_cheats --parallel 2
 ```
 
-Esta configuración permite comprobar la compilación de los componentes headless y de los objetivos que no dependen del frontend SDL. No representa una validación completa del juego interactivo.
+Esta configuración, combinada con los objetivos indicados, permite compilar la biblioteca del port y los ejecutables de prueba seleccionados sin construir el frontend SDL ni la biblioteca de referencia de sonido que no forma parte del juego. No representa una validación completa del juego interactivo.
 
 Para incluir el frontend y los objetivos de prueba SDL, se debe disponer de un entorno SDL2 compatible o permitir que CMake obtenga y compile SDL2. En Linux, la opción de empaquetado SDL está habilitada por defecto. La configuración exacta debe anotarse junto con la versión de compilador, CMake, sistema operativo y dependencias.
 
@@ -80,9 +80,22 @@ No ejecutar pruebas que requieren ROM o películas sin los recursos correspondie
 
 ## 5. Estado real de la línea base
 
-**No se ha ejecutado una compilación ni una prueba en este trabajo.** La auditoría se realizó leyendo los archivos del repositorio en GitHub. No hay un entorno de compilación conectado a esta sesión que permita clonar el port, configurar CMake y ejecutar los binarios.
+Se ejecutó una validación headless automatizada en GitHub Actions sobre el commit upstream `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb`, con Ubuntu 24.04, GCC 13.3.0, CMake y Ninja. La configuración CMake terminó correctamente y se compilaron los objetivos seleccionados. La ejecución [48988293991](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988293991) finalizó correctamente.
 
-Por tanto, no se registran resultados PASS/FAIL ficticios. La ejecución queda pendiente de un entorno Linux o Windows con el repositorio clonado.
+Resultados:
+
+| Prueba | Resultado | Evidencia / límite |
+| --- | --- | --- |
+| `zamn_test_video` | PASS | 400 frames sintéticos; cero diferencias en las comprobaciones reportadas frente al PPU. |
+| `zamn_test_registers` | PASS | 2.000.000 de pasos aleatorios; cero diferencias reportadas frente al PPU. |
+| `zamn_test_scale` | PASS | Todas las comprobaciones pasaron. |
+| `zamn_test_smooth` | PASS | Todas las comprobaciones pasaron. |
+| `zamn_test_twinstick` | PASS parcial | Pasaron las comprobaciones sintéticas; la sección que requiere una ROM real no se ejecutó. |
+| `zamn_test_cheats` | PASS parcial | Pasaron las comprobaciones sintéticas; la sección que requiere una ROM real no se ejecutó. |
+
+También se intentó compilar todos los objetivos del proyecto. Esa compilación completa falló en `src/sound/driver.c:1584` porque `NULL` no está declarado y falta incluir `<stddef.h>`. El `CMakeLists.txt` indica que `zamn_sound_driver` es una biblioteca de referencia usada solo por pruebas de sonido y que el juego no la enlaza. Por eso el flujo automatizado compila objetivos concretos y evita ese objetivo opcional; no se modificó el upstream.
+
+La línea base queda **verificada para los seis objetivos sin ROM enumerados**, no para la totalidad del port. Las pruebas que requieren ROM, películas, SDL o dispositivos físicos siguen pendientes.
 
 ## 6. Datos que deben registrarse al ejecutar
 
@@ -91,24 +104,26 @@ Completar esta tabla en el primer entorno de compilación:
 | Dato | Resultado |
 | --- | --- |
 | Commit exacto | `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb` |
-| Sistema operativo y versión | Pendiente |
-| Arquitectura | Pendiente |
-| Compilador y versión | Pendiente |
-| CMake y versión | Pendiente |
-| Configuración CMake | Pendiente |
-| Resultado de compilación | Pendiente |
-| Pruebas ejecutadas | Pendiente |
-| Pruebas PASS / FAIL / BLOCKED | Pendiente |
-| ROM y películas disponibles localmente | Pendiente; no subirlas al repositorio |
+| Sistema operativo y versión | Ubuntu 24.04 (GitHub-hosted runner) |
+| Arquitectura | x86_64 (runner `ubuntu-24.04`) |
+| Compilador y versión | GCC 13.3.0 |
+| CMake y versión | Configuración correcta; versión del runner no consignada en el resumen de ejecución |
+| Generador | Ninja |
+| Configuración CMake | `Debug`, `ZAMN_BUILD_SDL=OFF` |
+| Resultado de compilación | PASS para los seis objetivos seleccionados; compilación de todos los objetivos bloqueada por `src/sound/driver.c` |
+| Pruebas ejecutadas | `zamn_test_video`, `zamn_test_registers`, `zamn_test_scale`, `zamn_test_smooth`, `zamn_test_twinstick`, `zamn_test_cheats` |
+| Pruebas PASS / FAIL / BLOCKED | 6 PASS (dos solo en modo sintético); pruebas con ROM/películas: BLOCKED / NOT RUN |
+| ROM y películas disponibles localmente | No disponibles en el runner; no se subieron al repositorio |
 
 ## 7. Consecuencia para Zombies Ate My Neighbors: Four Survivors
 
 Hasta que la línea base esté ejecutada y registrada:
 
-- No se debe atribuir al futuro Player Manager ningún fallo de compilación o prueba.
-- No se debe modificar el código del port original.
+- No se debe atribuir al futuro Player Manager el fallo del objetivo opcional `zamn_sound_driver`.
+- No se debe modificar el código del port original; además de la cautela técnica, su repositorio no publica una licencia general para el port.
 - El nuevo módulo Player Manager debe permanecer desacoplado de WRAM, SDL y scheduler en su primera iteración.
-- La siguiente tarea de ingeniería será preparar un entorno reproducible y ejecutar esta línea base antes de introducir código nuevo.
+- Antes de integrar código derivado del port, se deben aclarar los permisos de uso y distribución.
+- La siguiente validación pendiente es ejecutar pruebas que requieren ROM y películas en un entorno privado del usuario, sin subir esos recursos al repositorio.
 
 ## 8. Referencias
 
