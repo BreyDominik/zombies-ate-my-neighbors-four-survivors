@@ -148,6 +148,14 @@ El primer núcleo independiente dispone de siete mutaciones ejecutables para def
 
 El ejecutor compila cada variante en un directorio temporal. Un error de compilación no cuenta como mutación detectada: solo se considera eliminada si la compilación tiene éxito y la suite unitaria falla por una aserción. Las mutaciones de entrada, puntuación, vidas e inventario siguen pendientes hasta que existan esos subsistemas.
 
+### 6.2. Estado individual de puntuación y vidas
+
+El PR #11 incorpora un Player State Store independiente, indexado por P1–P4, para mantener puntuación y vidas individuales. La implementación no fija valores iniciales ni un límite de vidas: el llamador proporciona esos valores, ya que las reglas de sesión y las políticas heredadas todavía requieren validación.
+
+La suite contiene 15 casos unitarios. En GitHub Actions, la ejecución 48997381810 compiló con warnings como errores y pasó ambas suites CTest (Player Manager y Player State), además de los siete tests de mutación del Player Manager.
+
+Quedan fuera de esta entrega salud, inventario, atribución de puntos por eventos, recompensas, game over y compatibilidad con WRAM o con el sistema original de continues. El módulo no está integrado con el motor del juego.
+
 ## 7. Pruebas basadas en secuencias y escenarios
 
 Tras completar las pruebas unitarias, añadir escenarios deterministas inspirados en el patrón de `scenarios` y `fakeworld` de Co-op Anything.
