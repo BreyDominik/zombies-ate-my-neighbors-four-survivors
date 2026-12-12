@@ -27,6 +27,14 @@ Zombies Ate My Neighbors: Four Survivors uses this project as its technical foun
 
 See the [upstream README](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/main/README.md) for the original context and any updates to its acknowledgements.
 
+## Licensing status of the upstream PC port
+
+The audited upstream repository revision does not contain a project-wide `LICENSE`, `COPYING`, or `NOTICE` file, and GitHub reports no repository license. The only license file identified in that source tree is `third_party/lakesnes/LICENSE.txt`, which contains the MIT License for that third-party component; it does not license the upstream port as a whole.
+
+The public availability of the upstream repository and this acknowledgement must not be interpreted as permission to copy, modify, or redistribute its code outside the permissions granted by GitHub. Before incorporating upstream source into this project or distributing a derivative build, the applicable rights and permissions must be clarified with the relevant rights holders and maintainer.
+
+This repository currently contains documentation and project-specific planning; it does not vendor or reproduce the upstream game source.
+
 ## Original game
 
 **[Zombies Ate My Neighbors](https://en.wikipedia.org/wiki/Zombies_Ate_My_Neighbors)** was originally developed by **LucasArts** and published by **Konami** in 1993.
