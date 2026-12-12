@@ -1,7 +1,7 @@
 # Zombies Ate My Neighbors: Four Survivors — estrategia de pruebas del Player Manager
 
 **Versión:** 0.1  
-**Estado:** Estrategia parcialmente materializada. El Player Manager core v0.1 cuenta con 21 casos unitarios aprobados por CI; una suite de mutación de siete fallos deliberados está preparada en el PR #7, con validación automatizada pendiente.  
+**Estado:** Estrategia parcialmente materializada. El Player Manager core v0.1 cuenta con 21 casos unitarios aprobados por CI y siete mutaciones deliberadas detectadas por una suite automatizada en el PR #7.  
 **Relacionado con:** [Diseño Player Manager v0.1](player-manager-design.md), [Plan de implementación v0.1](player-manager-implementation-plan.md), [Línea base Fase 0](player-manager-phase0-baseline.md).
 
 ## 1. Propósito
@@ -10,7 +10,7 @@ Definir cómo demostrar, mediante pruebas repetibles, que el Player Manager pued
 
 La primera suite debe validar el módulo aislado. No debe requerir ROM, SDL, ventanas, mandos físicos, WRAM ni hilos del motor.
 
-La implementación aislada del Player Manager core v0.1 está propuesta en el PR #7. Sus 21 casos unitarios pasaron en GitHub Actions (ejecución 48989014950). Esto no valida integración con el motor ni gameplay de cuatro jugadores. La suite de mutación se añadió posteriormente y su resultado debe verificarse por separado.
+La implementación aislada del Player Manager core v0.1 está propuesta en el PR #7. Sus 21 casos unitarios pasaron en GitHub Actions (ejecución 48989014950). Esto no valida integración con el motor ni gameplay de cuatro jugadores. La suite de mutación también pasó en GitHub Actions (ejecución 48997011303): los siete fallos deliberados fueron detectados. Esto valida únicamente las propiedades cubiertas por esas mutaciones.
 
 ## 2. Principios
 
