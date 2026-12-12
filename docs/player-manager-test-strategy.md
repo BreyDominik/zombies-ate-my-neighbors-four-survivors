@@ -264,9 +264,11 @@ No copiar herramientas de sincronización de red (`fuzz`, `flight`, `chaos`, `ow
 - [x] Invariantes iniciales definidos.
 - [x] Mutaciones propuestas.
 - [x] Escenarios deterministas propuestos.
-- [ ] Player Manager implementado: pendiente.
-- [ ] Suite compilada y ejecutada: pendiente.
+- [x] Prototipo aislado de registro P1–P4 implementado en el PR #7.
+- [x] CI compila el módulo con C11 y ejecuta 14 casos unitarios del prototipo: PASS.
+- [ ] Correspondencia completa entre PM-001–PM-018 y casos ejecutables: pendiente.
 - [ ] Mutaciones ejecutadas: pendiente.
-- [ ] Integración con el port: pendiente.
+- [ ] Pruebas de integración INT-001–INT-014: pendientes.
+- [ ] Integración con el port: pendiente y sujeta a revisión técnica y legal.
 
 **Conclusión:** esta estrategia convierte el Player Manager en una primera entrega verificable, aislada del motor y de sus límites heredados. La validación dinámica debe ocurrir en Codespaces antes de avanzar a cambios en el port.
