@@ -105,11 +105,13 @@ def mutate_reverse_enumeration(header: str, source: str) -> tuple[str, str]:
 
 
 def mutate_ready_counted_as_active(header: str, source: str) -> tuple[str, str]:
-    return header, replace_once(
-        source,
-        "manager->slots[i].state == PLAYER_LIFECYCLE_ACTIVE) {",
+    target = "manager->slots[i].state == PLAYER_LIFECYCLE_ACTIVE) {"
+    if target not in source:
+        raise RuntimeError("count READY players as active: source match not found")
+    return header, source.replace(
+        target,
         "manager->slots[i].state != PLAYER_LIFECYCLE_UNREGISTERED) {",
-        "count READY players as active",
+        1,
     )
 
 
