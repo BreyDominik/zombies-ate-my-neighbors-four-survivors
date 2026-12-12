@@ -42,7 +42,7 @@ El CMake auditado define, entre otros, estos ejecutables de prueba:
 
 La disponibilidad de algunos objetivos depende de `ZAMN_BUILD_SDL`. En particular, `zamn_test_present`, `zamn_test_pad` y `zamn_test_config` se declaran dentro del bloque del frontend SDL.
 
-Varios programas de prueba que comparan ejecución del juego, audio o películas necesitan una ROM y, en algunos casos, archivos de entrada adicionales. La documentación de cada ejecutable y sus argumentos debe revisarse antes de interpretar una ejecución sin esos recursos como un fallo del código.
+Varios programas de prueba que comparan ejecución del juego, audio o películas necesitan una ROM y, en algunos casos, archivos de entrada adicionales. En particular, `zamn_test_radar`, `zamn_test_layers` y `zamn_test_player` reciben una ROM y una película; no deben clasificarse como pruebas sin ROM. La documentación de cada ejecutable y sus argumentos debe revisarse antes de interpretar una ejecución sin esos recursos como un fallo del código.
 
 ## 3. Configuración reproducible propuesta
 
@@ -68,10 +68,9 @@ Después de compilar, ejecutar individualmente los programas de prueba aplicable
 ./build/zamn_test_smooth
 ./build/zamn_test_twinstick
 ./build/zamn_test_cheats
-./build/zamn_test_radar
 ```
 
-Los nombres y rutas exactos de los binarios pueden variar según el generador y el sistema operativo. Antes de ejecutar, comprobar que cada objetivo se haya construido.
+Los nombres y rutas exactos de los binarios pueden variar según el generador y el sistema operativo. Antes de ejecutar, comprobar que cada objetivo se haya construido. `zamn_test_radar` queda excluido de esta lista porque requiere una ROM y una película de entrada.
 
 No ejecutar pruebas que requieren ROM o películas sin los recursos correspondientes. Registrar por separado:
 - PASS: el ejecutable terminó y reportó éxito.
