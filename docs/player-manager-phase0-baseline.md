@@ -15,7 +15,7 @@ Se revisaron el README y el `CMakeLists.txt` del commit de referencia.
 - La configuración SDL interactiva está habilitada por defecto mediante `ZAMN_BUILD_SDL=ON`.
 - En Linux, SDL2 se compila desde código fuente por defecto cuando no se encuentra una instalación compatible, salvo que se configure `ZAMN_BUNDLE_SDL=OFF`.
 - La opción `ZAMN_BUILD_SDL=OFF` desactiva el frontend interactivo y sus objetivos dependientes de SDL; el objetivo headless continúa disponible.
-- No se encontró una declaración de `enable_testing()` ni de `add_test()` en el `CMakeLists.txt) auditado. La batería se compone principalmente de ejecutables de prueba independientes; no se debe dar por hecho que `ctest` los ejecutará.
+- No se encontró una declaración de `enable_testing()` ni de `add_test()` en el `CMakeLists.txt` auditado. La batería se compone principalmente de ejecutables de prueba independientes; no se debe dar por hecho que `ctest` los ejecutará.
 - El README indica que el port requiere que el usuario proporcione una ROM original compatible. No se debe incluir ni distribuir esa ROM en el repositorio del proyecto Four Survivors.
 
 ## 2. Objetivos de prueba identificados
