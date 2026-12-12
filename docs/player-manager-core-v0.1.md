@@ -3,7 +3,7 @@
 **Estado:** Implementación aislada en el [PR #7](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/pull/7); CI satisfactoria; no integrada con el port.  
 **Lenguaje:** C11.  
 **Dependencias:** Ninguna.  
-**Pruebas:** 14 casos unitarios en un ejecutable CMake independiente; CTest y GitHub Actions pasaron en Ubuntu 24.04. [Ejecución CI](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988590657).
+**Pruebas:** 17 casos unitarios en un ejecutable CMake independiente; CTest y GitHub Actions pasaron en Ubuntu 24.04. [Ejecución CI](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988590657).
 
 ## Alcance de esta entrega
 
@@ -14,7 +14,7 @@ Incluye:
 - Registro y baja de jugadores.
 - Estados implementados UNREGISTERED, READY y ACTIVE.
 - Transiciones controladas READY → ACTIVE → READY.
-- Consultas de jugadores registrados.
+- Consultas y enumeración estable P1–P4 de jugadores registrados y activos.
 - Conteos de jugadores registrados y activos.
 - Rechazo de IDs inválidos, registros duplicados y transiciones no válidas.
 - Aislamiento entre instancias de PlayerManager.
@@ -47,6 +47,7 @@ Desde la raíz del repositorio, ejecutar:
 - Las transiciones de ciclo de vida se validan.
 - Dar de baja un jugador no modifica los demás.
 - Re-registrar un ID comienza en estado limpio.
+- La enumeración mantiene el orden lógico P1–P4 y respeta la capacidad del buffer de salida.
 - No se requieren ROM, SDL, mandos ni recursos externos.
 
 ## Limitaciones conocidas
