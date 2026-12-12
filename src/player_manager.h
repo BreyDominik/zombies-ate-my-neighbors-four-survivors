@@ -52,6 +52,12 @@ const Player *player_manager_get(const PlayerManager *manager, PlayerId id);
 size_t player_manager_registered_count(const PlayerManager *manager);
 size_t player_manager_active_count(const PlayerManager *manager);
 
+/* Copy IDs in stable P1-to-P4 order; return the number of IDs written. */
+size_t player_manager_copy_registered_ids(const PlayerManager *manager,
+                                          PlayerId *out_ids, size_t capacity);
+size_t player_manager_copy_active_ids(const PlayerManager *manager,
+                                      PlayerId *out_ids, size_t capacity);
+
 #ifdef __cplusplus
 }
 #endif
