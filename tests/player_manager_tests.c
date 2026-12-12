@@ -279,6 +279,72 @@ static bool test_id_enumeration_respects_output_capacity(void) {
   return true;
 }
 
+
+static bool test_all_four_players_can_be_active(void) {
+  PlayerManager manager;
+  PlayerId ids[PLAYER_MANAGER_CAPACITY];
+  size_t i;
+  size_t written;
+
+  player_manager_init(&manager);
+  for (i = 0; i < PLAYER_MANAGER_CAPACITY; ++i) {
+    CHECK(player_manager_register(&manager, (PlayerId)i) == PLAYER_MANAGER_OK);
+    CHECK(player_manager_activate(&manager, (PlayerId)i) == PLAYER_MANAGER_OK);
+  }
+
+  CHECK(player_manager_active_count(&manager) == PLAYER_MANAGER_CAPACITY);
+  written = player_manager_copy_active_ids(&manager, ids,
+                                           PLAYER_MANAGER_CAPACITY);
+  CHECK(written == PLAYER_MANAGER_CAPACITY);
+  for (i = 0; i < PLAYER_MANAGER_CAPACITY; ++i) {
+    CHECK(ids[i] == (PlayerId)i);
+  }
+  return true;
+}
+
+static bool test_reinitialization_clears_existing_players(void) {
+  PlayerManager manager;
+  size_t i;
+
+  player_manager_init(&manager);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P1) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_activate(&manager, PLAYER_ID_P2) == PLAYER_MANAGER_OK);
+
+  player_manager_init(&manager);
+  CHECK(player_manager_registered_count(&manager) == 0u);
+  CHECK(player_manager_active_count(&manager) == 0u);
+  for (i = 0; i < PLAYER_MANAGER_CAPACITY; ++i) {
+    CHECK(player_manager_get(&manager, (PlayerId)i) == NULL);
+    CHECK(manager.slots[i].state == PLAYER_LIFECYCLE_UNREGISTERED);
+  }
+  return true;
+}
+
+static bool test_invalid_lookup_ids_return_null(void) {
+  PlayerManager manager;
+
+  player_manager_init(&manager);
+  CHECK(player_manager_get(&manager, (PlayerId)-1) == NULL);
+  CHECK(player_manager_get(&manager, (PlayerId)4) == NULL);
+  return true;
+}
+
+static bool test_enumeration_handles_null_and_zero_capacity(void) {
+  PlayerManager manager;
+  PlayerId ids[PLAYER_MANAGER_CAPACITY];
+
+  player_manager_init(&manager);
+  CHECK(player_manager_register(&manager, PLAYER_ID_P1) == PLAYER_MANAGER_OK);
+  CHECK(player_manager_copy_registered_ids(&manager, NULL,
+                                           PLAYER_MANAGER_CAPACITY) == 0u);
+  CHECK(player_manager_copy_active_ids(&manager, NULL,
+                                       PLAYER_MANAGER_CAPACITY) == 0u);
+  CHECK(player_manager_copy_registered_ids(&manager, ids, 0u) == 0u);
+  CHECK(player_manager_copy_active_ids(&manager, ids, 0u) == 0u);
+  return true;
+}
+
 int main(void) {
   static const TestCase tests[] = {
       {"initialization_is_empty", test_initialization_is_empty},
@@ -298,6 +364,10 @@ int main(void) {
       {"registered_ids_are_enumerated_in_stable_order", test_registered_ids_are_enumerated_in_stable_order},
       {"active_ids_are_enumerated_in_stable_order", test_active_ids_are_enumerated_in_stable_order},
       {"id_enumeration_respects_output_capacity", test_id_enumeration_respects_output_capacity},
+      {"all_four_players_can_be_active", test_all_four_players_can_be_active},
+      {"reinitialization_clears_existing_players", test_reinitialization_clears_existing_players},
+      {"invalid_lookup_ids_return_null", test_invalid_lookup_ids_return_null},
+      {"enumeration_handles_null_and_zero_capacity", test_enumeration_handles_null_and_zero_capacity},
   };
   const size_t test_count = sizeof(tests) / sizeof(tests[0]);
   size_t passed = 0;
