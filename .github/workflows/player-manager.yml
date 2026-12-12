@@ -9,6 +9,7 @@ on:
       - "src/player_manager.c"
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
+      - "tests/player_manager_mutation_tests.py"
       - ".github/workflows/player-manager.yml"
   pull_request:
     paths:
