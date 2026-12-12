@@ -1,5 +1,7 @@
 # Credits and acknowledgements
 
+[English](CREDITS.md) · [Español](CREDITS.es.md)
+
 This file distinguishes the people and projects responsible for the original game, the upstream PC port, and the independent Four Survivors project. Being acknowledged here does not imply endorsement, affiliation, or direct contribution to this repository.
 
 ## Four Survivors
