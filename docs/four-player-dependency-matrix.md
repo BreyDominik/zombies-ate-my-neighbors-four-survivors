@@ -1,0 +1,105 @@
+# Zombies Ate My Neighbors: Four Survivors — matriz ampliada de dependencias de dos jugadores
+
+**Versión:** 0.1  
+**Estado:** Auditoría estática ampliada; pendiente de validación dinámica y revisión exhaustiva de índices.  
+**Port de referencia:** `moshferatu/zombies-ate-my-neighbors-pc-port`  
+**Commit auditado:** `d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb`
+
+## 1. Propósito y alcance
+
+Esta matriz amplía la auditoría de viabilidad técnica. Reúne los puntos del port que contienen referencias explícitas a los jugadores A/B, límites de dos participantes o estructuras asociadas.
+
+El objetivo es evitar una ampliación superficial del número de mandos. Cuatro jugadores requieren que el motor pueda registrar, crear, actualizar, identificar, seleccionar, representar y mantener cuatro actores de forma coherente.
+
+La matriz procede de inspección estática del código del commit indicado y búsquedas de símbolos y referencias. **No es todavía una auditoría dinámica completa**: no se ejecutaron compilaciones, pruebas, trazas ni partidas con tres o cuatro jugadores.
+
+## 2. Matriz de dependencias
+
+| Subsistema | Archivos y símbolos observados | Supuesto actual | Trabajo requerido |
+|---|---|---|---|
+| Registro de jugadores | `level_scene.c`, `players_begin()`, `players_seed()`, `page.c`, `page.h`, `PAGE_SLOT_COUNT` | El inicio y la preparación de páginas recorren dos jugadores; `PAGE_SLOT_COUNT` vale 2. | Diseñar el registro de cuatro actores, las páginas y el ciclo de vida sin romper las rutas heredadas A/B. |
+| Registros A/B y tareas | `wram.h`, `W_PLAYER_A_RECORD`, `W_PLAYER_B_RECORD`, `W_PLAYER_A_TASK`, `page.c` | Los registros están en posiciones fijas y el primer jugador recibe tratamiento especial para guardar su tarea. | Crear una capa de compatibilidad y verificar qué rutinas dependen de las direcciones fijas. No extrapolar nuevos offsets WRAM. |
+| Entrada física | `pad.h`, `PAD_MAX`, `main_sdl.c`, `config.h`, `launcher.c` | `PAD_MAX` depende de `MOVIE_PORTS`, cuyo valor es 2; el tercer mando se detecta y se ignora. | Ampliar detección, asignación, teclado, configuración, hotkeys, ciclo de armas/objetos y herramientas del launcher. |
+| Grabación y reproducción | `analysis/movie.h`, `movie.c`, `movie_apply.h`, pruebas de herramientas | `MOVIE_PORTS` vale 2 y `Movie` contiene dos pistas. | Definir compatibilidad del formato de películas y ampliar parser, serialización, reproducción y corpus de regresión. |
+| Selección de objetivos y colisiones | `oam.c`, `oam.h`, `player_pick()`, `NEAREST_ID_PLAYER_A/B`, `ALIGNED_ID_PLAYER_A/B` | Las rutinas de selección comparan explícitamente A/B; otros identificadores como D tienen semántica propia y no deben asumirse como P3/P4. | Diseñar IDs de colisión para cuatro jugadores y adaptar selección, desempates, alineación y exclusión del propio actor. |
+| Distancia y proximidad | `step.c`, `partner_near()`, `step_tether_blocked()`, `nearest_player_dist()` | Las funciones consultan los registros A/B y aplican reglas de pareja. | Definir si cada mecánica considera al compañero, a cualquier jugador o al más cercano; generalizar con reglas explícitas. |
+| Aparición de enemigos | `spawnlist.c`, `nearest_player_dist()` | La distancia de aparición se calcula respecto de A/B y la validación exige registros A y B. | Determinar cómo se calcula la distancia mínima o prioridad con hasta cuatro jugadores, incluidos participantes fuera de juego. |
+| IA de enemigos | `martian.c`, `football.c`, `fishman.c`, `snakeoid.c` | Hay bucles de dos registros, IDs de colisión A/B y ramas específicas para lado A/B. | Auditar cada comportamiento por separado: objetivo más cercano, prioridad, persecución, interacción y casos sin jugadores activos. |
+| Radar | `radar_thread.c`, `radar.h`, `RADAR_DP_PLAYER` | El hilo valida índices 0 y 2; los registros se leen mediante la tabla A/B. | Rediseñar slots, indicadores y actualización del radar para cuatro jugadores; comprobar límites de espacio y visibilidad. |
+| Salidas y final de nivel | `mainloop.c`, `mainloop.h`, `thread_stretches.c`, `collide.c`, `W_PLAYERS_OUT`, IDs de puerta | El bucle principal suma dos palabras de estado; las colisiones de puerta aceptan IDs A/B y la lógica del otro jugador consulta el par A/B. | Generalizar condición de final de nivel, jugadores fuera, activación de salidas y cooperación entre participantes. |
+| HUD | `hud.h`, `hud.c`, `W_HUD_PANEL_ON`, `W_SCORE_SLOT_SIDE` | Los lados del HUD se definen para P1/P2 y las rutinas se ejecutan por dos fases. | Diseñar cuatro paneles legibles y resolver la atribución individual de puntuación sin reutilizar slots heredados por suposición. |
+| Cámara | `camera.c` | El objetivo compartido se calcula a partir de los registros A/B. | Sustituir la pareja fija por un conjunto de jugadores activos y definir encuadre, agrupamiento, histéresis y división de vistas. |
+| Vidas y límites por jugador | `collide.h`, `collide.c`, `W_PLAYER_CAPPED_COUNT`, `PLAYER_CAPPED_MAX`, `W_PLAYER_SPAWN_COUNT` | Hay contadores indexados por identificador de jugador y un límite de vidas; la semántica y el stride deben validarse antes de extenderlos. | Confirmar tamaño, índices y escrituras de cada contador en trazas completas; probar aislamiento de vidas y recompensas. |
+| Presentación del título | `frontend.c`, `frontend.h`, `title_sprites_begin()` | La rutina crea dos sprites específicos del título. No son cuatro espacios de jugador ni equivalen al HUD. | Mantener este sistema separado de la identidad visual y de la futura presentación de cuatro participantes. |
+
+## 3. Hallazgos concretos ampliados
+
+### 3.1. IA y selección de jugadores
+
+- `martian.c`: `a_player_is_above()` mantiene una tabla fija de dos direcciones de registro y examina ambas.
+- `football.c`: `players_overflow()` consulta primero B y después A; la selección de colisión también reconoce IDs de jugador A/B.
+- `fishman.c`: contiene una selección equivalente de registros B/A para su lógica de proximidad.
+- `snakeoid.c`: incluye ramas explícitas para los lados A y B, y comprueba IDs de colisión específicos de esos jugadores. Aunque otras funciones del mismo archivo consultan al jugador más cercano, eso no elimina las ramas de dos jugadores.
+
+No debe aplicarse una sustitución mecánica de arrays de tamaño 2 por arrays de tamaño 4. Cada enemigo tiene reglas de selección y prioridad propias, que deben conservarse o redefinirse de forma deliberada.
+
+### 3.2. Radar
+
+- `radar_thread.c` rechaza índices de jugador distintos de 0 y 2.
+- El registro del jugador se obtiene sumando el índice a `W_PLAYER_A_RECORD`.
+- `radar.h` usa la misma disposición de registros.
+
+El radar requiere revisar tanto la lógica como el espacio visual disponible. Aumentar el número de entradas sin diseñar su representación puede provocar solapamientos o información ilegible.
+
+### 3.3. Puertas y fin de nivel
+
+- `collide.c` acepta dos identificadores de jugador para la colisión con la salida.
+- `thread_stretches.c` lee `W_PLAYERS_OUT` por índice y después obtiene el registro del otro jugador desde la tabla A/B.
+- `mainloop.c` suma dos palabras de jugadores fuera y dos estados de panel para decidir si el nivel termina.
+
+Esta zona afecta directamente a la posibilidad de que tres o cuatro jugadores completen un nivel, mueran o permanezcan fuera de la partida. No basta con crear sus actores.
+
+### 3.4. Identidad de colisión y selección de actores
+
+Las rutinas de OAM distinguen IDs A/B y otros tipos de actor, incluyendo un ID D. El ID D no se considera automáticamente un jugador adicional: su función debe investigarse en el contexto de cada rutina. La ampliación exige reservar identidades inequívocas para P1–P4 y revisar todos los filtros que actualmente solo admiten A/B.
+
+## 4. Orden recomendado para cerrar los riesgos
+
+1. Construir un inventario de todos los IDs de colisión que puedan representar a un jugador y sus usos.
+2. Trazar los accesos a los registros A/B, a las páginas y a los campos indexados por jugador.
+3. Verificar tamaños, strides y alias de WRAM en escenas de introducción, selección, juego, muerte, pausa, cambio de nivel y game over.
+4. Definir una política común de enumeración de jugadores activos, pero permitir reglas específicas por mecánica.
+5. Preparar pruebas de regresión de uno y dos jugadores antes de introducir P3/P4.
+6. Solo entonces aprobar cambios al ciclo de vida de actores, cámara, HUD, radar, enemigos y fin de nivel.
+
+## 5. Riesgos que siguen abiertos
+
+- No se ha demostrado que los registros de inicio de todos los niveles admitan cuatro participantes.
+- No se ha medido el consumo del scheduler en escenarios representativos de cuatro jugadores.
+- El mapa WRAM disponible es parcial y no cubre todas las escenas ni transiciones.
+- La semántica de puntuación, rescates y contadores debe comprobarse con trazas.
+- No se ha probado la capacidad del renderizador para cuatro vistas simultáneas.
+- La compatibilidad del formato de películas de dos puertos con cuatro entradas está sin definir.
+- No se ha ejecutado una compilación ni la batería de pruebas del port en este trabajo.
+
+## 6. Referencias
+
+Todas las referencias apuntan al commit auditado:
+
+- [`level_scene.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/level_scene.c)
+- [`page.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/page.c)
+- [`oam.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/oam.c)
+- [`step.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/step.c)
+- [`spawnlist.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/spawnlist.c)
+- [`martian.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/martian.c)
+- [`football.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/football.c)
+- [`fishman.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/fishman.c)
+- [`snakeoid.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/snakeoid.c)
+- [`radar_thread.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/radar_thread.c)
+- [`mainloop.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/mainloop.c)
+- [`collide.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/collide.c)
+- [`frontend.c`](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port/blob/d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb/src/port/frontend.c)
+
+---
+
+**Conclusión:** la ampliación a cuatro jugadores es un cambio transversal del modelo de actores y de las reglas que los consultan. La matriz identifica puntos concretos que deben revisarse; no declara que todos hayan sido adaptados ni que el motor ya admita cuatro participantes.
