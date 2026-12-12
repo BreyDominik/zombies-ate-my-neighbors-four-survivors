@@ -9,6 +9,7 @@ on:
       - "src/player_manager.c"
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
+      - "tests/player_manager_mutation_tests.py"
       - ".github/workflows/player-manager.yml"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "src/player_manager.c"
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
+      - "tests/player_manager_mutation_tests.py"
       - ".github/workflows/player-manager.yml"
   workflow_dispatch:
 
@@ -40,3 +42,6 @@ jobs:
 
       - name: Run unit tests
         run: ctest --test-dir build --output-on-failure
+
+      - name: Run mutation tests
+        run: python3 tests/player_manager_mutation_tests.py
