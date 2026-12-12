@@ -152,6 +152,9 @@ La lista es orientativa; cada cambio debe justificarse con evidencia y manteners
 
 ## 7. Riesgos y decisiones pendientes
 
+- **Permisos y licencia del port de origen:** la revisión del repositorio upstream no encontró una licencia general para el port; la licencia MIT localizada corresponde únicamente al componente LakeSnes. Antes de copiar, modificar o distribuir código derivado del port, se deben aclarar los derechos aplicables y obtener autorización o una licencia adecuada. No asumir que la visibilidad pública del repositorio concede esos permisos.
+
+
 - **Capacidad del scheduler:** 24 slots totales no garantizan cuatro slots libres para jugadores. Los límites de creación y carga deben medirse en escenarios reales.
 - **Páginas por jugador:** las páginas directas y los registros están organizados para dos jugadores en las rutas auditadas.
 - **Datos de inicio:** no se ha demostrado que todos los niveles tengan cuatro posiciones de inicio válidas.
