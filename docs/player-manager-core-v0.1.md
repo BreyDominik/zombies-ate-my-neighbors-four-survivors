@@ -3,7 +3,7 @@
 **Estado:** Implementación aislada en el [PR #7](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/pull/7); CI satisfactoria; no integrada con el port.  
 **Lenguaje:** C11.  
 **Dependencias:** Ninguna.  
-**Pruebas:** 21 casos unitarios en un ejecutable CMake independiente; CTest y GitHub Actions pasaron en Ubuntu 24.04 con GCC 13.3.0. [Ejecución CI más reciente](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988874948).
+**Pruebas:** 21 casos unitarios en un ejecutable CMake independiente; CTest y GitHub Actions pasaron en Ubuntu 24.04 con GCC 13.3.0. [Ejecución CI más reciente](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/actions/runs/48988962691).
 
 ## Alcance de esta entrega
 
