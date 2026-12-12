@@ -1,4 +1,4 @@
-# Four Survivors — estrategia de pruebas del Player Manager
+# Zombies Ate My Neighbors: Four Survivors — estrategia de pruebas del Player Manager
 
 **Versión:** 0.1  
 **Estado:** Diseño de pruebas listo para implementación; no ejecutado.  
