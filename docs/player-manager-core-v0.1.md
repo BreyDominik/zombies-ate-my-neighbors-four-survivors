@@ -26,6 +26,7 @@ Incluye:
 - Registrar dos veces el mismo ID se rechaza.
 - La identidad lógica no depende del número de mando ni de su orden de conexión.
 - El módulo no administra dispositivos, teclados, mandos ni asociaciones de entrada.
+- No incluye sincronización interna; el código que lo utilice debe serializar el acceso desde un único hilo o aplicar sincronización externa.
 - OUT y DISCONNECTED quedan fuera de la API inicial: su semántica requiere decisiones de gameplay y de entrada.
 - Puntuación, vidas, salud e inventario no se incluyen todavía. Su propiedad y persistencia se definirán en módulos posteriores.
 - No se asignan direcciones WRAM ni se llaman rutinas del port original.
