@@ -1,6 +1,11 @@
 name: Upstream baseline
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/upstream-baseline.yml"
   pull_request:
     paths:
       - ".github/workflows/upstream-baseline.yml"
