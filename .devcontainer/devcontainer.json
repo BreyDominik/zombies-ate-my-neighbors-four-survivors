@@ -1,0 +1,16 @@
+{
+  "name": "Four Survivors - C/C++ development",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "postCreateCommand": "cmake --version && gcc --version && ninja --version && git --version"
+}
