@@ -2,9 +2,9 @@
 
 [English](CREDITS.md) · [Español](CREDITS.es.md)
 
-This file distinguishes the people and projects responsible for the original game, the upstream PC port, and the independent Four Survivors project. Being acknowledged here does not imply endorsement, affiliation, or direct contribution to this repository.
+This file distinguishes the people and projects responsible for the original game, the upstream PC port, and the independent Zombies Ate My Neighbors: Four Survivors project. Being acknowledged here does not imply endorsement, affiliation, or direct contribution to this repository.
 
-## Four Survivors
+## Zombies Ate My Neighbors: Four Survivors
 
 - **Project direction and repository maintenance:** [BreyDominik](https://github.com/BreyDominik).
 - **Project scope:** an independent effort to explore four-player local co-op for the existing PC port.
@@ -16,7 +16,7 @@ This attribution describes project direction and maintenance; it does not claim 
 **[Zombies Ate My Neighbors PC Port](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port)**  
 Maintainer: [moshferatu](https://github.com/moshferatu).
 
-Four Survivors uses this project as its technical foundation. The upstream repository's own acknowledgements are reproduced here as acknowledgements of that project—not as contributors to Four Survivors:
+Zombies Ate My Neighbors: Four Survivors uses this project as its technical foundation. The upstream repository's own acknowledgements are reproduced here as acknowledgements of that project—not as contributors to Zombies Ate My Neighbors: Four Survivors:
 
 - [zelda3](https://github.com/snesrev/zelda3) — reference for SNES port architecture.
 - [LakeSnes](https://github.com/elzo-d/LakeSnes) — emulation of the original hardware and validation reference.
@@ -55,7 +55,7 @@ The original game and its intellectual property remain the property of their res
 
 **[Co-op Anything](https://github.com/cranebeaker/coop-anything)** by [cranebeaker](https://github.com/cranebeaker).
 
-This project has been consulted for development and testing methodologies, including ideas associated with isolated test worlds, deterministic scenarios, bot-driven test sequences, and mutation testing. This is an acknowledgement of methodological reference only: no Co-op Anything source code or runtime has been incorporated into Four Survivors as part of the work documented here. Compatibility or direct integration has not been established.
+This project has been consulted for development and testing methodologies, including ideas associated with isolated test worlds, deterministic scenarios, bot-driven test sequences, and mutation testing. This is an acknowledgement of methodological reference only: no Co-op Anything source code or runtime has been incorporated into Zombies Ate My Neighbors: Four Survivors as part of the work documented here. Compatibility or direct integration has not been established.
 
 Co-op Anything is distributed under the [MIT License](https://github.com/cranebeaker/coop-anything/blob/main/LICENSE). That license applies to Co-op Anything and does not license this repository or the original game.
 
@@ -63,8 +63,8 @@ Co-op Anything is distributed under the [MIT License](https://github.com/cranebe
 
 _Zombies Ate My Neighbors_, its characters, audiovisual assets, game data, and related marks are owned by their respective rights holders. LucasArts and Konami are acknowledged as the original game's developer and publisher; this notice does not assert any broader conclusion about present-day ownership or licensing.
 
-Four Survivors is an independent, unofficial fan project. It is not affiliated with, endorsed by, or sponsored by LucasArts, Konami, moshferatu, or any of the projects listed above.
+Zombies Ate My Neighbors: Four Survivors is an independent, unofficial fan project. It is not affiliated with, endorsed by, or sponsored by LucasArts, Konami, moshferatu, or any of the projects listed above.
 
 ## Licensing status of this repository
 
-No project-specific license has been declared for Four Survivors at this stage. Do not infer permission to reuse, redistribute, or sublicense original project materials from the presence of third-party acknowledgements. Any third-party material remains subject to its own applicable license and terms.
+No project-specific license has been declared for Zombies Ate My Neighbors: Four Survivors at this stage. Do not infer permission to reuse, redistribute, or sublicense original project materials from the presence of third-party acknowledgements. Any third-party material remains subject to its own applicable license and terms.
