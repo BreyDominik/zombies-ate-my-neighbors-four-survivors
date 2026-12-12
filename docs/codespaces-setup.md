@@ -128,8 +128,8 @@ No subir ROM, BIOS, archivos de partidas, películas privadas ni otros recursos 
 
 ## Validación automatizada de la línea base
 
-El repositorio incluye el flujo `.github/workflows/upstream-baseline.yml`. Cuando cambia ese flujo en una solicitud de integración, GitHub Actions obtiene el commit upstream auditado, configura una compilación headless, compila el port y ejecuta las pruebas identificadas como independientes de ROM y películas.
+Esta propuesta incluye el flujo `.github/workflows/upstream-baseline.yml`. Una vez que el PR que lo contiene se integre en `main`, GitHub Actions podrá ejecutarlo en cambios posteriores del propio flujo y mediante ejecución manual. El trabajo obtiene el commit upstream auditado, configura una compilación headless, compila el port y ejecuta las pruebas identificadas como independientes de ROM y películas.
 
 Este flujo no sustituye las pruebas interactivas ni valida cuatro jugadores. Tampoco ejecuta objetivos que necesitan una ROM o películas. Su función es obtener una primera evidencia reproducible de compilación y regresión sin distribuir datos del juego.
 
-El resultado debe consultarse en la pestaña **Actions** del repositorio. Hasta que una ejecución termine correctamente, el estado de la línea base continúa pendiente.
+El resultado deberá consultarse en la pestaña **Actions** del repositorio después de integrar el flujo. En este momento no hay ejecuciones registradas, por lo que el estado de la línea base continúa pendiente.
