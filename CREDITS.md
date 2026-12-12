@@ -35,7 +35,8 @@ The following credits are listed for the original SNES release. They are include
 
 | Role | Credited person(s) |
 | --- | --- |
-| Game design and maps | Mike Ebert |
+| Game design | Mike Ebert |
+| Maps | Mike Ebert |
 | Lead programmer | Dean Sharpe |
 | Game engine programmer | Toshiyasu Morita |
 | Programmer | Tony Hsieh |
@@ -46,7 +47,8 @@ The following credits are listed for the original SNES release. They are include
 | Music produced by | George Alistair Sanger (The Fatman) |
 | Music composed by | Joe McDermott |
 | Music support | Team Fat |
-| Sound engine and sounds | David Warhol |
+| Sound engine | David Warhol |
+| Sound effects | David Warhol |
 | Testing | Mark Cartwright, Leyton Chew, Mark A. Nadeau, Brett Tosti, Michael Levine |
 
 The original game and its intellectual property remain the property of their respective rights holders.
