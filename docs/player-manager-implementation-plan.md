@@ -1,14 +1,14 @@
 # Zombies Ate My Neighbors: Four Survivors — plan de implementación del Player Manager
 
 **Versión:** 0.1  
-**Estado:** Plan técnico propuesto; pendiente de revisión antes de implementar código.  
+**Estado:** Plan en ejecución; Fase 0 verificada parcialmente y primer módulo aislado de Fase 1 implementado en el PR #7, pendiente de revisión y fusión.  
 **Documento relacionado:** [Player Manager — diseño v0.1](player-manager-design.md)
 
 ## 1. Objetivo
 
 Convertir el diseño conceptual del Player Manager en una secuencia de cambios pequeños, comprobables y reversibles. El primer objetivo no es hacer funcionar inmediatamente cuatro personajes en el nivel, sino establecer una representación nativa y verificable de hasta cuatro jugadores sin alterar todavía las estructuras heredadas de dos jugadores.
 
-Este documento es un plan de trabajo. No implica que se haya implementado código.
+Este documento define el plan general. La primera implementación aislada existe en la rama `feat/player-manager-core-v0.1` y se presenta en el [PR #7](https://github.com/BreyDominik/zombies-ate-my-neighbors-four-survivors/pull/7). No está fusionada ni integrada con el port.
 
 ## 2. Base técnica y restricciones verificadas
 
@@ -37,7 +37,7 @@ La primera entrega de código deberá limitarse a un registro nativo de cuatro i
 - Registro y baja controlada de un jugador.
 - Consulta por identificador y enumeración de jugadores registrados y activos.
 - Estados de ciclo de vida definidos en el documento de diseño: Unregistered, Ready, Active, Out y Disconnected.
-- Asociación lógica de una fuente de entrada, sin ampliar todavía el sondeo SDL ni el puente con los puertos SNES.
+- Asociación lógica de una fuente de entrada como trabajo posterior. El PR #7 no incluye binding de dispositivos porque la política de entradas compartidas y desconexión aún no está definida.
 - Pruebas de límites, duplicados, transiciones y aislamiento entre registros.
 
 ### Excluido de esta primera entrega
@@ -70,7 +70,7 @@ No duplicar todavía dentro de este registro los campos de salud, vidas, puntuac
 3. Ejecutar compilación y pruebas existentes en un entorno Linux o Windows compatible.
 4. Registrar resultados como línea base, sin atribuir fallos preexistentes a cambios futuros.
 
-**Salida:** línea base reproducible y lista de archivos candidatos. No se modifica la lógica del juego.
+**Salida:** configuración headless y seis pruebas sin ROM verificadas en GitHub Actions. La compilación de todos los objetivos sigue bloqueada por un fallo en una biblioteca de referencia de sonido usada solo por pruebas; las rutas con ROM y películas siguen pendientes. No se modifica la lógica del juego.
 
 ### Fase 1 — Registro nativo aislado
 
@@ -79,6 +79,8 @@ No duplicar todavía dentro de este registro los campos de salud, vidas, puntuac
 3. Validar IDs, duplicados, estados y transiciones.
 4. Mantener el módulo independiente de WRAM, ROM, SDL y scheduler.
 5. Añadir pruebas unitarias siguiendo el marco de pruebas ya utilizado por el repositorio.
+
+**Estado:** prototipo implementado en el PR #7. El módulo C11 registra P1–P4, gestiona READY/ACTIVE, ofrece consultas y conteos, y rechaza IDs y transiciones inválidas. Su CI pasó en Ubuntu 24.04. El prototipo no incluye todavía OUT, DISCONNECTED ni asociación de entrada; tampoco está integrado con el port.
 
 **Criterio de salida:** cuatro registros pueden coexistir y consultarse de forma determinista; operaciones con IDs inválidos o transiciones no permitidas fallan de forma controlada; las pruebas existentes siguen pasando.
 
