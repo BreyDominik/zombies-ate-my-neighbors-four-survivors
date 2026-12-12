@@ -33,7 +33,8 @@ Los siguientes créditos corresponden a la versión original de SNES. Se incluye
 
 | Función | Persona(s) acreditada(s) |
 | --- | --- |
-| Diseño del juego y mapas | Mike Ebert |
+| Diseño del juego | Mike Ebert |
+| Mapas | Mike Ebert |
 | Programador principal | Dean Sharpe |
 | Programador del motor del juego | Toshiyasu Morita |
 | Programador | Tony Hsieh |
@@ -44,7 +45,8 @@ Los siguientes créditos corresponden a la versión original de SNES. Se incluye
 | Producción musical | George Alistair Sanger (The Fatman) |
 | Composición musical | Joe McDermott |
 | Apoyo musical | Team Fat |
-| Motor de sonido y efectos de sonido | David Warhol |
+| Motor de sonido | David Warhol |
+| Efectos de sonido | David Warhol |
 | Pruebas | Mark Cartwright, Leyton Chew, Mark A. Nadeau, Brett Tosti, Michael Levine |
 
 El juego original y su propiedad intelectual continúan perteneciendo a sus respectivos titulares de derechos.
