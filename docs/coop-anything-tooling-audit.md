@@ -1,4 +1,4 @@
-# Auditoría de Co-op Anything aplicada a Four Survivors
+# Auditoría de Co-op Anything aplicada a Zombies Ate My Neighbors: Four Survivors
 
 **Fecha de consulta:** 2026-12-12  
 **Repositorio evaluado:** https://github.com/cranebeaker/coop-anything  
@@ -9,11 +9,11 @@
 
 Co-op Anything es útil como **playbook de ingeniería y banco de herramientas de pruebas**, pero no es una biblioteca que convierta automáticamente el port en cooperativo local para cuatro jugadores.
 
-Four Survivors parte de una situación distinta a la de muchos proyectos del playbook: el port nativo ya implementa dos jugadores locales dentro de una misma instancia. El objetivo inmediato es ampliar esa arquitectura interna a cuatro participantes, preservar las mecánicas existentes y validar los cambios. No necesitamos introducir una capa de red para conseguir el cooperativo local.
+Zombies Ate My Neighbors: Four Survivors parte de una situación distinta a la de muchos proyectos del playbook: el port nativo ya implementa dos jugadores locales dentro de una misma instancia. El objetivo inmediato es ampliar esa arquitectura interna a cuatro participantes, preservar las mecánicas existentes y validar los cambios. No necesitamos introducir una capa de red para conseguir el cooperativo local.
 
 Por tanto, se recomienda adoptar selectivamente sus patrones y herramientas, no instalar ni integrar todo el repositorio.
 
-## 2. Contexto técnico de Four Survivors
+## 2. Contexto técnico de Zombies Ate My Neighbors: Four Survivors
 
 La auditoría previa del port identificó, entre otros puntos:
 
@@ -30,7 +30,7 @@ Estas condiciones hacen que el trabajo inicial sea principalmente **ampliación 
 
 ## 3. Evaluación de las herramientas
 
-| Recurso de Co-op Anything | Aplicación en Four Survivors | Decisión |
+| Recurso de Co-op Anything | Aplicación en Zombies Ate My Neighbors: Four Survivors | Decisión |
 |---|---|---|
 | `fakeworld` | Usar su patrón de mundo simulado y reloj virtual para probar reglas independientes del motor: altas/bajas, vidas, puntuación, inventarios, proximidad, selección de objetivos y transiciones de estado. El ejemplo upstream es un modelo para adaptar, no una biblioteca plug-and-play. | **Prioridad alta, adaptación posterior** |
 | `scenarios` | Definir estados iniciales reproducibles: cuatro jugadores activos, un jugador fuera, reaparición, separación/reunión para cámara híbrida, muerte y rescate. | **Prioridad alta, adaptar** |
@@ -97,7 +97,7 @@ Cada requisito crítico debe tener una prueba que falle si se elimina la protecc
 
 No debemos añadir P3/P4 a todas las rutinas del port de una sola vez. Primero se valida el registro lógico independiente; luego se mide la viabilidad de scheduler, páginas, creación de actores, OAM, radar, HUD, cámara y referencias A/B. Solo después se autoriza ampliar esas rutas.
 
-## 5. Lo que no debemos trasladar a Four Survivors
+## 5. Lo que no debemos trasladar a Zombies Ate My Neighbors: Four Survivors
 
 - **Couchlink:** ejecuta una instancia del juego por participante y compone sus ventanas. No crea cuatro personajes dentro de una misma instancia y no satisface el requisito central.
 - **Transporte de red:** no se necesita para cooperativo local con cuatro mandos conectados al mismo equipo.
@@ -120,7 +120,7 @@ Para nuestro entorno Codespaces, el patrón C++17/Python/CMake es compatible en 
 
 ## 7. Plan de adopción por etapas
 
-| Etapa Four Survivors | Uso de Co-op Anything | Criterio de salida |
+| Etapa Zombies Ate My Neighbors: Four Survivors | Uso de Co-op Anything | Criterio de salida |
 |---|---|---|
 | Player Manager aislado | Patrón `fakeworld`, invariantes y pruebas de mutación | Registro P1–P4 y estados probados sin WRAM |
 | Contrato de entrada | Escenarios y secuencias automatizadas | Entradas independientes y ciclo de vida reproducible |
@@ -165,10 +165,10 @@ Repositorio y documentación consultados en la rama `main` de Co-op Anything:
 - [x] README y reglas generales consultados.
 - [x] Skills de ingeniería inversa, construcción desde cero, sincronización y QA consultadas.
 - [x] Catálogo de herramientas y documentación de fakeworld/fuzz consultados.
-- [x] Clasificación de herramientas respecto a la arquitectura local de Four Survivors realizada.
+- [x] Clasificación de herramientas respecto a la arquitectura local de Zombies Ate My Neighbors: Four Survivors realizada.
 - [x] Recomendación de adopción por etapas documentada.
 - [ ] Suite de pruebas de Co-op Anything ejecutada: **no ejecutada**.
-- [ ] Herramientas copiadas o integradas en Four Survivors: **no integradas**.
+- [ ] Herramientas copiadas o integradas en Zombies Ate My Neighbors: Four Survivors: **no integradas**.
 - [ ] Compatibilidad de cada herramienta con el port demostrada: **pendiente de adaptación y pruebas**.
 - [ ] Cooperativo de cuatro jugadores implementado: **no implementado**.
 
