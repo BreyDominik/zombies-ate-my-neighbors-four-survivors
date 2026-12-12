@@ -30,6 +30,10 @@ La matriz procede de inspección estática del código del commit indicado y bú
 | HUD | `hud.h`, `hud.c`, `W_HUD_PANEL_ON`, `W_SCORE_SLOT_SIDE` | Los lados del HUD se definen para P1/P2 y las rutinas se ejecutan por dos fases. | Diseñar cuatro paneles legibles y resolver la atribución individual de puntuación sin reutilizar slots heredados por suposición. |
 | Cámara | `camera.c` | El objetivo compartido se calcula a partir de los registros A/B. | Sustituir la pareja fija por un conjunto de jugadores activos y definir encuadre, agrupamiento, histéresis y división de vistas. |
 | Vidas y límites por jugador | `collide.h`, `collide.c`, `W_PLAYER_CAPPED_COUNT`, `PLAYER_CAPPED_MAX`, `W_PLAYER_SPAWN_COUNT` | Hay contadores indexados por identificador de jugador y un límite de vidas; la semántica y el stride deben validarse antes de extenderlos. | Confirmar tamaño, índices y escrituras de cada contador en trazas completas; probar aislamiento de vidas y recompensas. |
+| Salud, selección e inventarios | `wram.h`, `player.c`, `player.h`, `collide.c`, `level_scene.c` | Salud, arma y objeto seleccionado usan offsets indexados por jugador. Las dos bolsas están documentadas como dos arrays: 14 contadores de armas y 12 de objetos por jugador, cada uno con stride `$20`; el inicio de nivel inicializa explícitamente dos participantes. | Verificar todos los lectores/escritores y ampliar los arrays y su inicialización sin colisiones con otras regiones WRAM. |
+| Puntuación y atribución por lado | `wram.h`, `score.c`, `page.c`, `collide.c`, `neighbour_thread.c`, `thrown.c`, `spray.c`, `shot5.c`, `frankenstein.c` | Hay dos slots de puntuación BCD. `W_SCORE_SLOT_SIDE` contiene dos lados (0 y 2), y `score_slot()` solo devuelve 0 o 2; `neighbour_thread.c` documenta que la tabla no tiene una tercera palabra. | Diseñar cuatro puntuaciones y atribución de puntos/rescates. Auditar todas las rutinas que traducen lado a slot antes de modificar el formato heredado. |
+| Rescates y condición de partida | `bystander.c`, `player_frame.c`, `mainloop.c`, `player_frame.h` | El rescate reconoce IDs A/B; `W_RESCUED` se consulta en dos palabras y `anyone_playing()` comprueba dos paneles del HUD. | Generalizar rescates, jugadores activos, fuera de juego y condición de final de nivel para cuatro participantes. |
+| Espacio de IDs de colisión | `football.c`, `snakeoid.h`, `oam.h`, `collide.h`, `collide.c`, `bystander.c` | A/B usan IDs `$05` y `$06`; varias rutinas los comparan literalmente. `COLLIDE_ID_PLAYER` empieza en `$5C` y marca otra familia de IDs relacionada con armas del jugador. | Definir IDs P1–P4 sin solaparse con vecinos, objetos, enemigos ni armas; actualizar filtros y pruebas de cada consumidor.
 | Presentación del título | `frontend.c`, `frontend.h`, `title_sprites_begin()` | La rutina crea dos sprites específicos del título. No son cuatro espacios de jugador ni equivalen al HUD. | Mantener este sistema separado de la identidad visual y de la futura presentación de cuatro participantes. |
 
 ## 3. Hallazgos concretos ampliados
@@ -62,6 +66,27 @@ Esta zona afecta directamente a la posibilidad de que tres o cuatro jugadores co
 ### 3.4. Identidad de colisión y selección de actores
 
 Las rutinas de OAM distinguen IDs A/B y otros tipos de actor, incluyendo un ID D. El ID D no se considera automáticamente un jugador adicional: su función debe investigarse en el contexto de cada rutina. La ampliación exige reservar identidades inequívocas para P1–P4 y revisar todos los filtros que actualmente solo admiten A/B.
+
+### 3.5. Estado individual, inventario y puntuación
+
+El mapa de `src/port/wram.h` ofrece datos más concretos que deben tratarse como estructuras de dos jugadores, no como espacio libre:
+
+- `W_PLAYER_HEALTH = $1CB8`, `W_PLAYER_WEAPON = $1CBC` y `W_PLAYER_ITEM = $1CC0`: estado indexado por el índice de jugador que ya se encuentra duplicado.
+- `W_PLAYER_INVENTORY = $1CCC`: 14 contadores BCD por jugador, con stride `$20`; el código documenta dos bases, `$1CCC` y `$1CEC`.
+- `W_PLAYER_ITEMS = $1D0C`: 12 contadores BCD por jugador, también con stride `$20`; las dos bases documentadas son `$1D0C` y `$1D2C`.
+- `level_scene.c` inicializa los arrays con un bucle explícito de dos participantes (`whose < 2`).
+- `W_PLAYER_SCORE = $1E72` contiene dos slots de puntuación BCD de 32 bits. `W_SCORE_SLOT_SIDE = $1E84` identifica los dos lados/slots (0 y 2).
+- `score.c` busca entre esos dos slots y devuelve 0 o 2. `neighbour_thread.c` rechaza cualquier lado que no coincida con los dos valores, y comenta que no existe una tercera palabra en la tabla.
+
+Esto confirma que la puntuación individual para cuatro jugadores no se resuelve simplemente ampliando el HUD: requiere una estrategia de almacenamiento y atribución de puntos que preserve las semánticas heredadas de los dos lados.
+
+### 3.6. Rescates y namespace de colisiones
+
+- `bystander.c` solo atribuye las colisiones de rescate a `ALIGNED_ID_PLAYER_A` y `ALIGNED_ID_PLAYER_B`.
+- `player_frame.c` consulta `W_RESCUED` y `W_RESCUED + 2`; `mainloop.c` determina si alguien sigue jugando a partir de los dos valores de `W_HUD_PANEL_ON`.
+- Los IDs de jugador A/B son `$05` y `$06` en las rutinas de fútbol, OAM y Snakeoid. `COLLIDE_ID_PLAYER = $5C` es un umbral distinto usado por el sistema de colisiones para la familia de IDs de armas del jugador.
+
+P1–P4 necesitarán identificadores inequívocos en todos los consumidores. No se debe reutilizar el ID D de OAM como P3 ni asumir que el umbral de armas admite automáticamente cuatro IDs de jugador.
 
 ## 4. Orden recomendado para cerrar los riesgos
 
