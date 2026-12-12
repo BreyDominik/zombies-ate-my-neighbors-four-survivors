@@ -38,7 +38,15 @@ jobs:
             -DZAMN_BUILD_SDL=OFF
 
       - name: Build upstream targets
-        run: cmake --build upstream/build --parallel 2
+        run: |
+          cmake --build upstream/build --target \
+            zamn_test_video \
+            zamn_test_registers \
+            zamn_test_scale \
+            zamn_test_smooth \
+            zamn_test_twinstick \
+            zamn_test_cheats \
+            --parallel 2
 
       - name: Run tests that do not require a ROM or movie
         shell: bash
