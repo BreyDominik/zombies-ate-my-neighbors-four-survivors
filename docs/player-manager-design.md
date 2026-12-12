@@ -1,4 +1,4 @@
-# Four Survivors — diseño del Player Manager
+# Zombies Ate My Neighbors: Four Survivors — diseño del Player Manager
 
 **Versión:** 0.1  
 **Estado:** Diseño inicial; pendiente de validación durante la implementación.  
