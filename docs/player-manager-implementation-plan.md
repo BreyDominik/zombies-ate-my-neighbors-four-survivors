@@ -80,7 +80,7 @@ No duplicar todavía dentro de este registro los campos de salud, vidas, puntuac
 4. Mantener el módulo independiente de WRAM, ROM, SDL y scheduler.
 5. Añadir pruebas unitarias siguiendo el marco de pruebas ya utilizado por el repositorio.
 
-**Estado:** prototipo implementado en el PR #7. El módulo C11 registra P1–P4, gestiona READY/ACTIVE, ofrece consultas y conteos, y rechaza IDs y transiciones inválidas. Su CI pasó en Ubuntu 24.04. El prototipo no incluye todavía OUT, DISCONNECTED ni asociación de entrada; tampoco está integrado con el port.
+**Estado:** prototipo implementado en el PR #7. El módulo C11 registra P1–P4, gestiona READY/ACTIVE, ofrece consultas, conteos y enumeración estable, y rechaza IDs y transiciones inválidas. La versión inicial de 14 casos pasó en Ubuntu 24.04; la revisión ampliada a 17 casos está pendiente de la ejecución CI más reciente. El prototipo no incluye todavía OUT, DISCONNECTED ni asociación de entrada; tampoco está integrado con el port.
 
 **Criterio de salida:** cuatro registros pueden coexistir y consultarse de forma determinista; operaciones con IDs inválidos o transiciones no permitidas fallan de forma controlada; las pruebas existentes siguen pasando.
 
