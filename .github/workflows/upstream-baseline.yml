@@ -26,6 +26,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ninja-build
 
+      - name: Report toolchain versions
+        run: |
+          cmake --version
+          gcc --version
+          ninja --version
+
       - name: Fetch the audited upstream revision
         run: |
           git clone --filter=blob:none https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port.git upstream
