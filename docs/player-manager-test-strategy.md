@@ -174,6 +174,29 @@ No pertenece a la suite inicial de Player Manager. Se añadirá cuando haya acto
 - Oscilación cerca del umbral: sin alternancia rápida gracias a histéresis.
 - Jugador Out/Disconnected: política de cámara definida y reproducible.
 
+### 7.1. Familias de pruebas de integración posteriores
+
+Estas pruebas no pertenecen al primer ejecutable aislado del Player Manager. Se incorporarán después de validar la línea base y de adaptar cada subsistema del port. Se derivan de la matriz ampliada de dependencias y evitan que la suite unitaria se confunda con una validación completa de cuatro jugadores.
+
+| ID | Subsistema | Escenario de integración | Criterio principal |
+|---|---|---|---|
+| INT-001 | Entrada y películas | Asignar cuatro mandos y grabar/reproducir cuatro pistas | Cada acción llega al jugador lógico correcto; el formato y las rutas de dos jugadores conservan compatibilidad. |
+| INT-002 | Creación de actores | Iniciar sesiones de uno, dos, tres y cuatro jugadores | Cada participante obtiene una identidad y un actor distintos, sin duplicación ni pérdida. |
+| INT-003 | Scheduler y páginas | Crear y destruir cuatro actores bajo carga representativa | No se exceden límites de slots, carga ponderada ni páginas; se registra el consumo real. |
+| INT-004 | IDs de colisión | Probar P1–P4 contra enemigos, objetos, armas y vecinos | Ningún ID se confunde con otro tipo de actor; cada pareja de colisión se procesa una sola vez. |
+| INT-005 | Rescates | Cada jugador rescata vecinos en distintas combinaciones | El rescate se atribuye al jugador correcto y no altera el estado de otros participantes. |
+| INT-006 | IA de enemigos | Probar selección de objetivo con uno a cuatro jugadores | Se respeta la regla definida para cada enemigo, incluidos empates y jugadores fuera de juego. |
+| INT-007 | Radar | Activar y actualizar radar para cada jugador | El radar sigue la identidad y posición correctas, sin cruces de índices ni solapamiento ilegible. |
+| INT-008 | Puertas y fin de nivel | Mezclar jugadores activos, fuera de juego y en salida | El nivel termina y las salidas se habilitan según una política explícita para cuatro participantes. |
+| INT-009 | Estado individual | Aplicar daño, curación, cambios de arma y objeto a un jugador | Salud y selecciones solo cambian en el jugador objetivo. |
+| INT-010 | Inventarios | Recoger, consumir y cambiar armas/objetos con cuatro jugadores | Las 14 ranuras de armas y 12 de objetos quedan aisladas por jugador y dentro de límites. |
+| INT-011 | Puntuación | Otorgar puntos por acciones de cada participante | Se mantiene una puntuación independiente por jugador y cada recompensa tiene atribución determinista. |
+| INT-012 | Cámara híbrida | Agrupar, separar y reunir a los cuatro jugadores | Se cumplen los umbrales y la histéresis; no hay alternancia rápida ni pérdida de jugadores. |
+| INT-013 | HUD | Mostrar cuatro estados individuales en diferentes modos de cámara | Salud, vidas, puntuación e inventario son correctos y legibles en las resoluciones admitidas. |
+| INT-014 | Regresión | Ejecutar las rutas originales de uno y dos jugadores | No se alteran el comportamiento, la entrada ni las reglas de las partidas existentes. |
+
+Los escenarios INT-001 a INT-014 requieren primero definir políticas que el port original no resuelve para cuatro jugadores: asignación de controles, prioridad de objetivos, condición de final de nivel, atribución de rescates y puntuación, desconexión y disposición del HUD. No se deben marcar como PASS hasta que exista una implementación ejecutable y una evidencia reproducible.
+
 ## 8. Arquitectura de la suite
 
 ### 8.1. Primera etapa: ejecutable aislado
