@@ -265,7 +265,7 @@ No copiar herramientas de sincronización de red (`fuzz`, `flight`, `chaos`, `ow
 - [x] Mutaciones propuestas.
 - [x] Escenarios deterministas propuestos.
 - [x] Prototipo aislado de registro P1–P4 implementado en el PR #7.
-- [x] CI compila el módulo con C11 y ejecuta 17 casos unitarios del prototipo: PASS.
+- [x] CI compila el módulo con C11 y ejecuta 21 casos unitarios del prototipo: PASS.
 - [ ] Correspondencia completa entre PM-001–PM-018 y casos ejecutables: pendiente.
 - [ ] Mutaciones ejecutadas: pendiente.
 - [ ] Pruebas de integración INT-001–INT-014: pendientes.
