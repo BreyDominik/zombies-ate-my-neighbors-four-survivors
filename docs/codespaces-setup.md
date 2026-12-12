@@ -46,7 +46,7 @@ cd upstream-port
 git checkout d4f2adc70ab1d773e5a8f5c68c7fcb8fb900eecb
 ```
 
-Se fija el commit auditado para que la línea base sea reproducible. Esta operación clona el repositorio original en el Codespace; no modifica el repositorio de moshferatu ni el repositorio Four Survivors.
+Se fija el commit auditado para que la línea base sea reproducible. Esta operación clona el repositorio original en el Codespace; no modifica el repositorio de moshferatu ni el repositorio Zombies Ate My Neighbors: Four Survivors.
 
 ## 5. Primera configuración y compilación
 
@@ -112,7 +112,7 @@ La notebook con Windows 10 se reservará para las pruebas locales de interfaz, m
 
 ## 9. Seguridad y archivos del juego
 
-No subir ROM, BIOS, archivos de partidas, películas privadas ni otros recursos protegidos al repositorio Four Survivors. Si una prueba requiere un archivo legítimo que el usuario ya posee, debe mantenerse fuera del control de versiones y gestionarse localmente conforme a sus derechos de uso.
+No subir ROM, BIOS, archivos de partidas, películas privadas ni otros recursos protegidos al repositorio Zombies Ate My Neighbors: Four Survivors. Si una prueba requiere un archivo legítimo que el usuario ya posee, debe mantenerse fuera del control de versiones y gestionarse localmente conforme a sus derechos de uso.
 
 ## 10. Estado
 
