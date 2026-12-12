@@ -95,6 +95,12 @@ Zombies Ate My Neighbors: Four Survivors stands on the work of the original game
 
 See **[CREDITS.md](CREDITS.md)** for project attribution, upstream acknowledgements, and third-party references.
 
+## Licensing and upstream code
+
+The upstream PC port repository does not currently publish a project-wide license file, and GitHub reports no license for the repository as a whole. Its vendored LakeSnes component has a separate MIT license; that license does not cover the entire port.
+
+No permission to reuse, modify, or redistribute the upstream port's code should be inferred from its public availability. The project must clarify the applicable rights and obtain the necessary authorization before incorporating upstream source or distributing a derivative build. This repository currently contains documentation and planning only; it does not include copied upstream game code.
+
 ## Legal notice
 
 _Zombies Ate My Neighbors_ and all related names, characters, artwork, music, game data, and trademarks are the property of their respective rights holders. Zombies Ate My Neighbors: Four Survivors is an independent, unofficial fan project. It is not affiliated with, endorsed by, or sponsored by LucasArts, Konami, or the maintainers of the upstream PC port.
