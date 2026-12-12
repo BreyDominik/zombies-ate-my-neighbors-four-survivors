@@ -1,4 +1,4 @@
-# Four Survivors — plan de implementación del Player Manager
+# Zombies Ate My Neighbors: Four Survivors — plan de implementación del Player Manager
 
 **Versión:** 0.1  
 **Estado:** Plan técnico propuesto; pendiente de revisión antes de implementar código.  
