@@ -16,7 +16,7 @@
 
 ## Descripción
 
-**Four Survivors** es un proyecto independiente de aficionados cuyo propósito es ampliar el [port no oficial para PC desarrollado por moshferatu](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port) para incorporar **hasta cuatro jugadores en cooperativo local**.
+**Zombies Ate My Neighbors: Four Survivors** es un proyecto independiente de aficionados cuyo propósito es ampliar el [port no oficial para PC desarrollado por moshferatu](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port) para incorporar **hasta cuatro jugadores en cooperativo local**.
 
 El proyecto busca aprovechar la implementación existente para dos jugadores, conservar el comportamiento original del juego y desarrollar los sistemas adicionales necesarios para ofrecer una experiencia fiable de cuatro jugadores.
 
@@ -69,7 +69,7 @@ El trabajo toma como base técnica:
 
 **[moshferatu/zombies-ate-my-neighbors-pc-port](https://github.com/moshferatu/zombies-ate-my-neighbors-pc-port)**
 
-Se trata de un port no oficial para PC del juego original de 1993. Proporciona la implementación para PC y la funcionalidad existente para dos jugadores que Four Survivors pretende ampliar. Sus autores, reconocimientos y condiciones de licencia son independientes de este proyecto; véase [Créditos y reconocimientos](CREDITS.md).
+Se trata de un port no oficial para PC del juego original de 1993. Proporciona la implementación para PC y la funcionalidad existente para dos jugadores que Zombies Ate My Neighbors: Four Survivors pretende ampliar. Sus autores, reconocimientos y condiciones de licencia son independientes de este proyecto; véase [Créditos y reconocimientos](CREDITS.md).
 
 ## Contenido del repositorio
 
@@ -91,13 +91,13 @@ No se deben subir archivos ROM ni otros recursos protegidos por derechos de auto
 
 ## Créditos
 
-Four Survivors se apoya en el trabajo de los desarrolladores del juego original y de los responsables del port para PC. También consulta investigaciones y metodologías externas de desarrollo y pruebas.
+Zombies Ate My Neighbors: Four Survivors se apoya en el trabajo de los desarrolladores del juego original y de los responsables del port para PC. También consulta investigaciones y metodologías externas de desarrollo y pruebas.
 
 Consulta **[CREDITS.md](CREDITS.md)** para conocer las atribuciones del proyecto, los reconocimientos heredados y las referencias de terceros.
 
 ## Aviso legal
 
-_Zombies Ate My Neighbors_ y todos los nombres, personajes, ilustraciones, música, datos del juego y marcas relacionados pertenecen a sus respectivos titulares de derechos. Four Survivors es un proyecto independiente, no oficial y desarrollado por aficionados. No está afiliado, respaldado ni patrocinado por LucasArts, Konami ni por los responsables del port de PC utilizado como base.
+_Zombies Ate My Neighbors_ y todos los nombres, personajes, ilustraciones, música, datos del juego y marcas relacionados pertenecen a sus respectivos titulares de derechos. Zombies Ate My Neighbors: Four Survivors es un proyecto independiente, no oficial y desarrollado por aficionados. No está afiliado, respaldado ni patrocinado por LucasArts, Konami ni por los responsables del port de PC utilizado como base.
 
 No se reclama titularidad alguna sobre el juego original ni sobre su propiedad intelectual.
 
