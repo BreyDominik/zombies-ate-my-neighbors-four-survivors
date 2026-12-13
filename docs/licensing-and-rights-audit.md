@@ -9,7 +9,7 @@
 
 La revisión identifica tres situaciones distintas:
 
-1. **Port de PC de moshferatu:** GitHub no detecta una licencia para el repositorio y el árbol de archivos de la rama principal no contiene una licencia general del proyecto. La licencia MIT incluida en LakeSnes se limita a ese componente. Por tanto, no existe una autorización pública clara para reutilizar, modificar o redistribuir el código propio del port.
+1. **Port de PC de moshferatu:** no se encontró una licencia general en el repositorio. Sin embargo, el mantenedor concedió posteriormente una autorización expresa, comunicada por el titular del proyecto a este equipo, para modificar, publicar y distribuir el código fuente modificado y las compilaciones. La licencia MIT incluida en LakeSnes sigue limitada a ese componente; los demás componentes de terceros conservan sus propias condiciones.
 2. **Co-op Anything:** el repositorio declara la licencia MIT. Esta permite reutilizar y modificar el material cubierto, siempre que se conserven el aviso de copyright y el texto de licencia en las copias o partes sustanciales. El trabajo auditado hasta la fecha utiliza metodologías como referencia; no incorpora su código ni su runtime.
 3. **Zombies Ate My Neighbors: Four Survivors:** el repositorio principal no declara una licencia propia. El código Player Manager aparece en un pull request de borrador y se presenta como código independiente, sin integración ni copia del port. No debe suponerse que otras personas tienen permiso para reutilizarlo.
 
@@ -58,18 +58,23 @@ La presencia de estos componentes con licencias o declaraciones propias no conce
 
 El README también reconoce proyectos como zelda3, LakeSnes, Necrofy y modificaciones de Zombies Ate My Neighbors como referencias o inspiraciones. Esos agradecimientos no equivalen a una licencia general ni prueban que el código de esos proyectos esté incorporado.
 
-### 3.3. Riesgo para Four Survivors
+### 3.3. Autorización expresa del mantenedor
 
-**Riesgo alto / bloqueo de integración:** copiar, modificar o redistribuir código propio del port sin aclarar previamente los permisos.
+El titular del proyecto comunicó que moshferatu respondió lo siguiente:
 
-Acciones requeridas antes de una integración:
-1. Solicitar al mantenedor una licencia aplicable al código del port o una autorización escrita y específica.
-2. Aclarar si la autorización cubre modificación, distribución de binarios, distribución de código fuente, publicación de forks y uso comercial o no comercial.
-3. Identificar qué archivos son propios del port y cuáles son componentes de terceros con licencias independientes.
-4. Documentar cualquier permiso, limitación, atribución y obligación de publicación.
-5. No interpretar una respuesta informal sobre “poder contribuir” como autorización automática para redistribuir una versión derivada; pedir que los permisos relevantes queden expresos.
+> You can modity, publish and distribute the modified source code and builds.
 
-Hasta que esto se resuelva, mantener la integración de código upstream como una puerta de aprobación pendiente.
+Se conserva la redacción exactamente como fue transmitida, incluida la errata tipográfica «modity». La interpretación operativa es que el mantenedor autoriza modificar, publicar y distribuir el código fuente modificado y las compilaciones derivadas.
+
+**Estado de evidencia:** el texto fue proporcionado por el responsable de Four Survivors en esta conversación. A la fecha de esta actualización no se adjuntó enlace, captura ni exportación del mensaje original; por ello, este documento registra una comunicación reportada por el responsable del proyecto, no una verificación independiente del mensaje o de la identidad de su emisor. Se recomienda conservar el mensaje original y añadir su enlace o captura a este registro cuando esté disponible.
+
+### 3.4. Alcance y límites de la autorización
+
+La autorización cubre expresamente modificación, publicación y distribución del código fuente modificado y de las compilaciones. No especifica por sí sola condiciones de atribución, obligación de publicar modificaciones, uso comercial, sublicencia, duración, revocación ni alcance territorial. No se deben inventar condiciones ni asumir que la autorización modifica las licencias independientes de componentes de terceros.
+
+La autorización del mantenedor del port tampoco concede derechos sobre la ROM, código, gráficos, música, marcas u otros elementos del videojuego original que pertenezcan a terceros. Four Survivors no distribuirá la ROM original ni recursos protegidos del juego.
+
+**Conclusión operativa:** queda levantado el bloqueo de permiso del mantenedor para modificar, publicar y distribuir el código fuente modificado y las compilaciones del port, sobre la base de la comunicación reportada. Antes de una release se debe mantener el inventario de terceros, conservar avisos aplicables y revisar por separado los derechos del videojuego original.
 
 ## 4. Co-op Anything
 
@@ -165,7 +170,7 @@ Referencia normativa:
 
 | Área | Nivel preliminar | Decisión |
 |---|---|---|
-| Código propio del port sin licencia general | Alto | No integrar ni redistribuir hasta obtener permiso claro. |
+| Código propio del port | Autorizado por el mantenedor, según comunicación reportada | Se permite modificar, publicar y distribuir código fuente modificado y compilaciones; conservar evidencia y revisar condiciones no especificadas. |
 | LakeSnes | Condicionado | Respetar MIT solo para ese componente; no extenderla al port. |
 | stb_image_write / stb_truetype | Condicionado | Mantener avisos y verificar la declaración de dominio público antes de reutilizar. |
 | Co-op Anything, metodologías | Bajo | Continuar con implementación independiente y atribución. |
@@ -179,7 +184,7 @@ Referencia normativa:
 
 No publicar un binario, instalador, paquete de código fuente integrado ni release derivada hasta completar estos puntos:
 
-- [ ] Obtener y archivar autorización suficiente para reutilizar y modificar el código del port, o acordar una vía alternativa que no dependa de ese código.
+- [x] Obtener autorización del mantenedor para modificar, publicar y distribuir el código fuente modificado y las compilaciones (comunicación reportada; archivar el mensaje original y su enlace/captura cuando estén disponibles).
 - [ ] Inventariar los componentes de terceros que entren en el build y conservar sus licencias y avisos.
 - [ ] Definir una licencia que cubra únicamente las contribuciones originales de Four Survivors que se puedan licenciar.
 - [ ] Revisar los derechos de los recursos audiovisuales, datos y marcas utilizados en el juego y en la distribución.
@@ -203,4 +208,4 @@ No publicar un binario, instalador, paquete de código fuente integrado ni relea
 
 ---
 
-**Estado de la auditoría:** revisión documental preliminar completada. No se ha obtenido autorización del mantenedor del port ni de los titulares del videojuego. Ningún pull request se fusiona como parte de esta auditoría.
+**Estado de la auditoría:** revisión documental actualizada tras la autorización reportada del mantenedor del port. La autorización no sustituye la revisión de licencias de terceros ni los derechos sobre el videojuego original. Ningún pull request se fusiona como parte de esta auditoría.
