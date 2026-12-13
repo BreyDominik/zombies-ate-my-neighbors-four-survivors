@@ -13,7 +13,7 @@ La revisión identifica tres situaciones distintas:
 2. **Co-op Anything:** el repositorio declara la licencia MIT. Esta permite reutilizar y modificar el material cubierto, siempre que se conserven el aviso de copyright y el texto de licencia en las copias o partes sustanciales. El trabajo auditado hasta la fecha utiliza metodologías como referencia; no incorpora su código ni su runtime.
 3. **Zombies Ate My Neighbors: Four Survivors:** el repositorio principal no declara una licencia propia. El código Player Manager aparece en un pull request de borrador y se presenta como código independiente, sin integración ni copia del port. No debe suponerse que otras personas tienen permiso para reutilizarlo.
 
-**Conclusión operativa:** la ausencia de una licencia general del port es un bloqueo para integrar su código en una versión derivada destinada a distribución. No impide continuar con módulos originales, documentación, pruebas aisladas e investigación técnica. La licencia MIT de Co-op Anything no resuelve los derechos del port ni los del videojuego original.
+**Conclusión operativa:** la autorización expresa reportada del mantenedor levanta el bloqueo de permiso para modificar, publicar y distribuir el código fuente modificado y las compilaciones del port. La integración puede avanzar dentro de ese alcance, manteniendo el registro de la evidencia y respetando las licencias independientes de terceros. Esta autorización no resuelve los derechos sobre el videojuego original, su ROM, recursos audiovisuales o marcas. La licencia MIT de Co-op Anything tampoco concede derechos sobre el port ni sobre el videojuego original.
 
 ## 2. Método y límites
 
