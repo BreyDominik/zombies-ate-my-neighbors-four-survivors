@@ -1,5 +1,6 @@
 #include "camera_mode.h"
 #include <math.h>
+#include <math.h>
 #include <stdio.h>
 typedef bool (*TestFn)(void);
 typedef struct { const char *name; TestFn fn; } Test;
