@@ -10,6 +10,12 @@ on:
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
       - "tests/player_manager_mutation_tests.py"
+      - "src/player_state.c"
+      - "src/player_state.h"
+      - "tests/player_state_tests.c"
+      - "src/player_gameplay_state.c"
+      - "src/player_gameplay_state.h"
+      - "tests/player_gameplay_state_tests.c"
       - ".github/workflows/player-manager.yml"
   pull_request:
     paths:
@@ -18,6 +24,12 @@ on:
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
       - "tests/player_manager_mutation_tests.py"
+      - "src/player_state.c"
+      - "src/player_state.h"
+      - "tests/player_state_tests.c"
+      - "src/player_gameplay_state.c"
+      - "src/player_gameplay_state.h"
+      - "tests/player_gameplay_state_tests.c"
       - ".github/workflows/player-manager.yml"
   workflow_dispatch:
 
