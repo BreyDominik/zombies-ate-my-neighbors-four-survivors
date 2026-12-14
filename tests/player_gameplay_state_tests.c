@@ -1,6 +1,6 @@
 #include "player_gameplay_state.h"
 
-#include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #define CHECK(x) do { if (!(x)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #x); return 1; } } while (0)
@@ -27,7 +27,7 @@ int main(void) {
   CHECK(player_gameplay_add_rescued(&store, PLAYER_ID_P4, 2u) == PLAYER_GAMEPLAY_OK);
   CHECK(player_gameplay_set_health(&store, PLAYER_ID_P3, 0u) == PLAYER_GAMEPLAY_OK);
   CHECK(player_gameplay_remove_weapon(&store, PLAYER_ID_P1, 13u, 100u) == PLAYER_GAMEPLAY_ERROR_UNDERFLOW);
-  CHECK(player_gameplay_add_item(&store, PLAYER_ID_P2, 11u, UINT_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
+  CHECK(player_gameplay_add_item(&store, PLAYER_ID_P2, 11u, UINT32_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
   CHECK(player_gameplay_add_rescued(&store, PLAYER_ID_P4, UINT_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
 
   CHECK(player_gameplay_set_weapon_count(&store, PLAYER_ID_P1, 14u, 1u) == PLAYER_GAMEPLAY_ERROR_INVALID_SLOT);
@@ -47,6 +47,6 @@ int main(void) {
   CHECK(player_gameplay_get(&store, PLAYER_ID_P1) == NULL);
   CHECK(player_gameplay_add_weapon(&store, PLAYER_ID_P1, 0u, 1u) == PLAYER_GAMEPLAY_ERROR_NOT_INITIALIZED);
 
-  puts("14 gameplay-state checks passed.");
+  puts("Gameplay-state checks passed.");
   return 0;
 }
