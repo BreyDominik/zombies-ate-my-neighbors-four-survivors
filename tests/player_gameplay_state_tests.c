@@ -28,7 +28,7 @@ int main(void) {
   CHECK(player_gameplay_set_health(&store, PLAYER_ID_P3, 0u) == PLAYER_GAMEPLAY_OK);
   CHECK(player_gameplay_remove_weapon(&store, PLAYER_ID_P1, 13u, 100u) == PLAYER_GAMEPLAY_ERROR_UNDERFLOW);
   CHECK(player_gameplay_add_item(&store, PLAYER_ID_P2, 11u, UINT32_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
-  CHECK(player_gameplay_add_rescued(&store, PLAYER_ID_P4, UINT_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
+  CHECK(player_gameplay_add_rescued(&store, PLAYER_ID_P4, UINT32_MAX) == PLAYER_GAMEPLAY_ERROR_OVERFLOW);
 
   CHECK(player_gameplay_set_weapon_count(&store, PLAYER_ID_P1, 14u, 1u) == PLAYER_GAMEPLAY_ERROR_INVALID_SLOT);
   CHECK(player_gameplay_set_item_count(&store, PLAYER_ID_P2, 12u, 1u) == PLAYER_GAMEPLAY_ERROR_INVALID_SLOT);
