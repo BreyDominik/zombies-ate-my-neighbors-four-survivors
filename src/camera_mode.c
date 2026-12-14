@@ -5,6 +5,8 @@ static bool config_valid(const CameraModeConfig *config) {
   return config != NULL &&
          isfinite(config->split_enter_threshold) &&
          isfinite(config->shared_return_threshold) &&
+         config->shared_return_threshold >= 0.0 &&
+         config->split_enter_threshold >= 0.0 &&
          config->shared_return_threshold < config->split_enter_threshold &&
          config->enter_confirm_frames > 0u &&
          config->return_confirm_frames > 0u;
