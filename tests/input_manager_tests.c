@@ -55,8 +55,9 @@ static bool player_requires_explicit_unassign_before_replacement(void) {
 static bool same_assignment_is_idempotent(void) {
   InputManager manager;
   input_manager_init(&manager);
-  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P3, -9) == INPUT_MANAGER_OK);
-  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P3, -9) == INPUT_MANAGER_OK);
+  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P3, 9) == INPUT_MANAGER_OK);
+  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P3, 9) == INPUT_MANAGER_OK);
+  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P3, -9) == INPUT_MANAGER_ERROR_INVALID_DEVICE_ID);
   return true;
 }
 
@@ -124,6 +125,20 @@ static bool begin_frame_clears_stale_samples(void) {
   return true;
 }
 
+static bool binding_changes_clear_stale_samples(void) {
+  InputManager manager;
+  PlayerInputSample s = sample(8u);
+  input_manager_init(&manager);
+  CHECK(input_manager_set_keyboard_enabled(&manager, PLAYER_ID_P1, true) == INPUT_MANAGER_OK);
+  CHECK(input_manager_publish_sample(&manager, PLAYER_ID_P1, &s) == INPUT_MANAGER_OK);
+  CHECK(input_manager_assign_gamepad(&manager, PLAYER_ID_P1, 8) == INPUT_MANAGER_OK);
+  CHECK(input_manager_get_sample(&manager, PLAYER_ID_P1) == NULL);
+  CHECK(input_manager_publish_sample(&manager, PLAYER_ID_P1, &s) == INPUT_MANAGER_OK);
+  CHECK(input_manager_set_keyboard_enabled(&manager, PLAYER_ID_P1, false) == INPUT_MANAGER_OK);
+  CHECK(input_manager_get_sample(&manager, PLAYER_ID_P1) == NULL);
+  return true;
+}
+
 static bool invalid_ids_and_nulls_are_rejected(void) {
   InputManager manager;
   PlayerInputSample s = sample(1u);
@@ -163,6 +178,7 @@ int main(void) {
     {"keyboard_source_survives_gamepad_disconnect_but_sample_is_cleared", keyboard_source_survives_gamepad_disconnect_but_sample_is_cleared},
     {"publishing_requires_a_source_and_valid_sample", publishing_requires_a_source_and_valid_sample},
     {"begin_frame_clears_stale_samples", begin_frame_clears_stale_samples},
+    {"binding_changes_clear_stale_samples", binding_changes_clear_stale_samples},
     {"invalid_ids_and_nulls_are_rejected", invalid_ids_and_nulls_are_rejected},
     {"unassign_clears_sample_without_changing_keyboard", unassign_clears_sample_without_changing_keyboard}
   };
