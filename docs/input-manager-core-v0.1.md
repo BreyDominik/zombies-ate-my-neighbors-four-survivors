@@ -11,7 +11,7 @@ This module manages explicit gamepad-to-player assignment and the publication of
 - One gamepad instance may belong to at most one logical player.
 - A player with an assigned gamepad must be explicitly unassigned or disconnected before a different gamepad can replace it.
 - Keyboard input can be enabled independently per player and can coexist with a gamepad.
-- Disconnect removes the device binding and clears that player's current frame sample. It does not unregister the logical player or reassign another device.
+- Disconnect, unassignment, and any binding change clear that player's current frame sample. Disconnect does not unregister the logical player or reassign another device.
 
 ## Frame contract
 
@@ -25,4 +25,4 @@ This module does not change `MOVIE_PORTS`, `Movie.track`, `MovieInput.port`, SNE
 
 ## Validation
 
-Twelve unit tests cover stable device identity, unique assignment, explicit replacement, keyboard/gamepad coexistence, disconnect cleanup, frame reset, source validation, and invalid arguments. CI validates the isolated manager only, not SDL or game runtime integration.
+Thirteen unit tests cover stable device identity, unique assignment, explicit replacement, keyboard/gamepad coexistence, disconnect cleanup, stale-sample invalidation, frame reset, source validation, and invalid arguments. CI validates the isolated manager only, not SDL or game runtime integration.
