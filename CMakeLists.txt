@@ -27,7 +27,6 @@ target_link_libraries(input_frame_tests PRIVATE input_frame)
 
 add_library(camera_mode STATIC src/camera_mode.c)
 target_include_directories(camera_mode PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(camera_mode PUBLIC m)
 
 add_executable(camera_mode_tests tests/camera_mode_tests.c)
 target_link_libraries(camera_mode_tests PRIVATE camera_mode)
