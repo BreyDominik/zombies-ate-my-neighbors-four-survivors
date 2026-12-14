@@ -43,7 +43,9 @@ static bool interrupted_condition_resets_counter(void) {
 static bool validates_config_and_metrics(void) {
   CameraModeController c; CameraMode m;
   const CameraModeConfig bad={7.0,10.0,1u,1u};
+  const CameraModeConfig negative={-1.0,0.0,1u,1u};
   CHECK(camera_mode_init(&c,&bad,CAMERA_MODE_SHARED)==CAMERA_MODE_ERROR_INVALID_CONFIG);
+  CHECK(camera_mode_init(&c,&negative,CAMERA_MODE_SHARED)==CAMERA_MODE_ERROR_INVALID_CONFIG);
   CHECK(camera_mode_init(&c,&cfg,CAMERA_MODE_SHARED)==CAMERA_MODE_OK);
   CHECK(camera_mode_update(&c,&cfg,-1.0,&m)==CAMERA_MODE_ERROR_INVALID_METRIC);
   CHECK(camera_mode_update(&c,&cfg,NAN,&m)==CAMERA_MODE_ERROR_INVALID_METRIC);
