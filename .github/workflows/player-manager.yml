@@ -10,6 +10,12 @@ on:
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
       - "tests/player_manager_mutation_tests.py"
+      - "src/input_frame.c"
+      - "src/input_frame.h"
+      - "tests/input_frame_tests.c"
+      - "src/camera_mode.c"
+      - "src/camera_mode.h"
+      - "tests/camera_mode_tests.c"
       - ".github/workflows/player-manager.yml"
   pull_request:
     paths:
@@ -18,6 +24,12 @@ on:
       - "src/player_manager.h"
       - "tests/player_manager_tests.c"
       - "tests/player_manager_mutation_tests.py"
+      - "src/input_frame.c"
+      - "src/input_frame.h"
+      - "tests/input_frame_tests.c"
+      - "src/camera_mode.c"
+      - "src/camera_mode.h"
+      - "tests/camera_mode_tests.c"
       - ".github/workflows/player-manager.yml"
   workflow_dispatch:
 
