@@ -203,7 +203,7 @@ Estos valores deben medirse con el juego ejecutándose en la PC y documentarse j
 - **Input Manager:** su diseño preliminar está en PR #10; aún no existe un módulo de entrada implementado.
 - **Renderizador:** falta comprobar soporte para múltiples viewports y render targets.
 - **Actores:** el port auditado presupone dos jugadores en varias rutinas; la cámara no puede demostrar por sí sola la existencia de cuatro actores.
-- **Autorización upstream:** no modificar ni integrar el código del port mientras no se aclare la autorización necesaria.
+- **Autorización upstream:** el usuario informó que el mantenedor autorizó modificar, publicar y distribuir el código fuente modificado y las compilaciones. La autorización no cubre automáticamente ROM, assets, música, gráficos, marcas ni otros derechos del videojuego original; no distribuir esos materiales. La integración técnica sigue pendiente.
 - **Validación física:** la legibilidad, transiciones y rendimiento requieren pruebas en una PC.
 
 ## 12. Criterios de aceptación del diseño
