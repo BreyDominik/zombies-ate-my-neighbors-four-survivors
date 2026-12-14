@@ -27,7 +27,7 @@ Conectar cuatro mandos no demuestra por sí solo que el juego procese cuatro jug
 - Mantener separada la entrada física del Player Manager.
 - Permitir que las pruebas utilicen fuentes sintéticas, sin mandos físicos.
 - No introducir dependencias de SDL en el núcleo lógico de entrada.
-- Mantener la posibilidad de adaptar posteriormente el frontend SDL del port, una vez resueltos los permisos y la integración técnica.
+- Mantener la posibilidad de adaptar posteriormente el frontend SDL del port, a partir de la autorización reportada por el mantenedor; la integración técnica y los límites de propiedad intelectual del videojuego original siguen sujetos a revisión.
 
 ### 2.2. Decisiones todavía no confirmadas
 
