@@ -35,6 +35,7 @@ InputManagerResult input_manager_assign_gamepad(InputManager *manager,
   InputPlayerBinding *target;
   if (manager == NULL) return INPUT_MANAGER_ERROR_NULL_ARGUMENT;
   if (!input_manager_id_valid(player)) return INPUT_MANAGER_ERROR_INVALID_ID;
+  if (instance_id < 0) return INPUT_MANAGER_ERROR_INVALID_DEVICE_ID;
   target = &manager->players[(size_t)player];
 
   for (i = 0; i < PLAYER_MANAGER_CAPACITY; ++i) {
@@ -48,6 +49,7 @@ InputManagerResult input_manager_assign_gamepad(InputManager *manager,
 
   target->gamepad_assigned = true;
   target->gamepad_instance_id = instance_id;
+  (void)input_frame_clear_player(&manager->frame, player);
   return INPUT_MANAGER_OK;
 }
 
@@ -88,8 +90,8 @@ InputManagerResult input_manager_set_keyboard_enabled(InputManager *manager,
   if (manager == NULL) return INPUT_MANAGER_ERROR_NULL_ARGUMENT;
   if (!input_manager_id_valid(player)) return INPUT_MANAGER_ERROR_INVALID_ID;
   binding = &manager->players[(size_t)player];
-  binding->keyboard_enabled = enabled;
-  if (!enabled && !binding->gamepad_assigned) {
+  if (binding->keyboard_enabled != enabled) {
+    binding->keyboard_enabled = enabled;
     (void)input_frame_clear_player(&manager->frame, player);
   }
   return INPUT_MANAGER_OK;
