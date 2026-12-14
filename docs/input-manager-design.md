@@ -138,7 +138,7 @@ Antes de modificar ese formato será necesario:
 - Añadir fixtures sintéticos de tres y cuatro jugadores.
 - No reinterpretar silenciosamente archivos antiguos con una estructura nueva.
 
-El núcleo independiente debe poder probarse primero con instantáneas en memoria. No necesita implementar ahora el formato de película del port.
+El núcleo independiente puede probarse con instantáneas en memoria. El contenedor Input Frame v0.1 ya implementa la publicación y consulta de muestras P1–P4, sin interpretar acciones ni mapear dispositivos. No necesita implementar ahora el formato de película del port.
 
 ## 8. Contrato conceptual de API
 
@@ -207,6 +207,7 @@ La primera suite debe ser independiente del port, SDL, ROM y dispositivos físic
 ## 11. Dependencias y bloqueos
 
 - **Player Manager:** PR #7 contiene una implementación independiente del registro lógico P1–P4; todavía no está fusionada ni integrada con el motor.
+- **Input Frame:** PR #14 implementa un contenedor neutral de muestras por frame y siete pruebas unitarias; no es todavía un Input Manager completo.
 - **Políticas de producto:** asignación compartida, teclado, desconexión y reconexión siguen pendientes.
 - **Port upstream:** no modificar ni incorporar su código mientras no se aclare la autorización necesaria.
 - **Validación física:** el comportamiento de mandos, SDL, hotplug, latencia y experiencia de usuario requiere pruebas en una PC.
@@ -225,4 +226,4 @@ La primera suite debe ser independiente del port, SDL, ROM y dispositivos físic
 
 ---
 
-**Estado:** especificación preliminar preparada. No se ha implementado el Input Manager, no se ha probado con SDL ni con mandos físicos y no se ha modificado el port original.
+**Estado:** especificación preliminar con una primera capa de datos implementada en el PR #14. No se ha implementado el asignador/traductor de dispositivos, no se ha probado con SDL ni con mandos físicos y no se ha modificado el port original.
